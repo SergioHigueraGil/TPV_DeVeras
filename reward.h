@@ -1,5 +1,5 @@
 #pragma once
-#include "SceneObject.h"
+#include "sceneObject.h"
 
 class Reward : public SceneObject {
 public:
