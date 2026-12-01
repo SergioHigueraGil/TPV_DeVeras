@@ -66,6 +66,6 @@ GameStateMachine::handleEvent(const SDL_Event& event)
 {
 	if (!gameStates.empty()) {
 		shared_ptr<GameState> current = gameStates.top();
-		current->handleEvent(event);
+		//current->handleEvent(event);  Duda eb la clase eventHandler con su estado de clase abstracta
 	}
 }

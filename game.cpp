@@ -55,6 +55,16 @@ float Game::rando_rng(float menor, float mayor) {
 	return rando;
 }
 
+Game* Game::getGame() {
+	return this;
+}
+
+
+SDL_Window* Game::getWindow(){
+	return window;
+}
+
+
 void Game::sumarPuntosGlobo(int globosPrevios) { puntuacionActual += balpoints * (1 + globosPrevios); }
 void Game::sumarFlechasCargadas() { numFlechasCargadas++; }
 void Game::restarFlechasCargadas() { numFlechasCargadas--; }

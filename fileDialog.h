@@ -13,6 +13,8 @@
 
 #include "gameObject.h"
 
+#include "gameState.h"
+
 /**
  * Cuadro de diálogo de apertura o guardado de archivo.
  */
