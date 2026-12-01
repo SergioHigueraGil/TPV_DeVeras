@@ -9,5 +9,4 @@ protected:
 	Texture* textura;
 public:
 	virtual bool Hit(const Rectangle&);
-	virtual ~SceneObject() = default;
 };

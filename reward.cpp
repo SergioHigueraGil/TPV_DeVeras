@@ -46,6 +46,7 @@ bool Reward::update(float delta)
     // Se destruye al salir por abajo de la ventana
     SDL_FRect posActual = posAndDim.to_sdl();
     if (posActual.y >= Game::WINDOW_HEIGHT) {
+        alive = false;
         return false;
     }
 

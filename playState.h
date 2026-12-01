@@ -11,6 +11,8 @@ private:
 	Bow* bow;
 	InfoBar* infoBar;
 public:
+	// PLayState(Game* game);
+
 	bool update(int delta) override;
 	void render() const override; // Ver con el profe
 	void handleEvent(SDL_Event& event) override; // Esto tambn

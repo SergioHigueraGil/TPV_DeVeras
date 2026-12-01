@@ -206,6 +206,7 @@ Game::Game()
 Game::~Game()
 {
 	//Eliminamos todo lo que sobre
+	delete infoBar;
 
 	for (auto* object : objetosCargados) {
 		delete object;
