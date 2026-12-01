@@ -17,6 +17,7 @@
 #include "infobar.h"
 #include "butterfly.h"
 #include "gameError.h"
+#include "gameStateMachine.h"
 
 
 // Declaraciones anticipadas
@@ -97,9 +98,7 @@ private:
 	SDL_Window* window;
 	SDL_Renderer* renderer;
 
-	void render() const;
-	void update(float delta);
-	void handleEvents();
+	
 
 	//Carga el archivo
 	bool loadLevel(const std::string& archivo);
@@ -113,6 +112,16 @@ public:
 
 	Game();
 	~Game();
+
+	Game* getGame();
+
+	SDL_Window* getWindow();
+
+	void render() const;
+	void update(float delta);
+	void handleEvents();
+
+	// using GameStateMachine::pushState;
 
 	// Obtiene una textura por su nombre
 	Texture* getTexture(TextureName name) const;
