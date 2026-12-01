@@ -18,6 +18,7 @@
 #include "butterfly.h"
 #include "gameError.h"
 
+
 // Declaraciones anticipadas
 class Texture;
 
@@ -35,6 +36,9 @@ public:
 	static constexpr int WINDOW_WIDTH = 800;
 	static constexpr int WINDOW_HEIGHT = 600;
 
+	static constexpr float SLOW_DOWN_DURATION = 10.0f;
+	static constexpr float SLOW_DOWN_FACTOR = 0.5f;
+
 	enum TextureName
 	{
 		BACKGROUND = 0,
@@ -43,6 +47,7 @@ public:
 		BALLOON,
 		DIGITS,
 		BUTTERFLY,
+		REWARDS,
 		NUM_TEXTURES
 		
 	};
@@ -70,6 +75,7 @@ private:
 
 	//Datos que extraer de mi archivo
 	int nivelActual = 1;
+	bool pendingLevelUp = false;
 	void clearLevel();
 	bool tryLoadNextLevel();
 	SDL_Color colorFondoJuego; 
@@ -78,6 +84,7 @@ private:
 	int balpoints;           
 	int goal;
 	bool exit;
+	float slowDownTimer = 0.0f;
 	
 	// Variable de seguimiento de tiempo
 	float time;
@@ -140,6 +147,12 @@ public:
 	Texture* getTexture(int);
 
 	void pushArrow(Arrow*);
+
+	void levelUp();
+	void addExtraArrows(int amount);
+	void pushObject(SceneObject* obj);
+
+	void slowDown();
 
 };
 

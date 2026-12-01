@@ -3,12 +3,19 @@
 #include "texture.h"
 #include "balloon.h"
 #include "game.h"
+#include "reward.h"
 
 using namespace std;
 
 namespace {
 	constexpr float EXPLOSION_FRAME_DELAY = 0.2f;
 	constexpr int BALLOON_FRAME_COUNT = 6;
+
+	constexpr float REWARD_DROP_CHANCE = 0.3f;
+	constexpr float REWARD_TYPE_CHANCE = 1.0f/3.0f;
+	constexpr float REWARD_WIDTH = 48.0f;
+	constexpr float REWARD_HEIGHT = 24.0f;
+	constexpr float REWARD_SPAWN_OFFSET_Y = 30.0f;
 }
 
 Balloon::Balloon(Rectangle position, Vector2D<> velocity, int balloonColor, Texture* balloonTexture, Game* game)
@@ -37,6 +44,29 @@ bool Balloon::Hit(const Rectangle& collision)
 	wasHit = true;
 	frame = 0;
 	frameTime = 0.0f;
+
+	// Probabilidad del 30% de soltar recompensa
+	if (juego->rando_rng(0.0f, 1.0f) < REWARD_DROP_CHANCE) {
+		Reward::Type tipo;
+		float r = juego->rando_rng(0.0f, 1.0f);
+
+		if (r < REWARD_TYPE_CHANCE) {
+			tipo = Reward::SLOW_DOWN;
+		}
+		else if (r < REWARD_TYPE_CHANCE * 2.0f) {
+			tipo = Reward::EXTRA_ARROWS;
+		}
+		else {
+			tipo = Reward::LEVEL_UP;
+		}
+
+		// Creamos la recompensa en la posición actual del globo
+		Point2D<> spawnPos = posAndDim.getTopLeftCorner() + Vector2D<>(0.0f, REWARD_SPAWN_OFFSET_Y);
+		Rectangle rewardPos(spawnPos, REWARD_WIDTH, REWARD_HEIGHT);
+		juego->pushObject(new Reward(rewardPos, tipo, juego->getTexture(static_cast<int>(Game::REWARDS)), juego));
+	}
+
+
 	return true;
 }
 

@@ -24,6 +24,8 @@
 
 #include "sdlError.h"
 
+#include "reward.h"
+
 using namespace std;
 
 // Constantes
@@ -45,6 +47,7 @@ struct TextureSpec
 constexpr array<TextureSpec, Game::NUM_TEXTURES> textureList{
 	TextureSpec {"background1.png", 1, 1}, {"bow.png", 1, 2},
 	{"arrow.png"}, {"balloons.png", 7, 6}, {"digits.png", 1, 10}, {"butterfly.png", 4, 10},
+	{ "rewards.png", 10, 8 }
 };
 
 float Game::rando_rng(float menor, float mayor) {
@@ -267,6 +270,11 @@ Game::render() const
 void
 Game::update(float delta)
 {
+	if (slowDownTimer > 0.0f) {
+		slowDownTimer -= delta;
+		delta *= SLOW_DOWN_FACTOR;
+	}
+
 	//Bucle de generación de globos
 	if (numGlobosCargados < NUM_GLOBOS_A_GENERAR && SDL_GetTicks() - time > balDelay) {
 		// Generación de posición de inicio (horizontal) y velocidad del globo
@@ -283,6 +291,8 @@ Game::update(float delta)
 		// Inserción del globo en la lista deobjetos cargados de game
 		objetosCargados.push_back(globo);
 		numGlobosCargados++;
+
+
 
 		// Reinicio del tiempo de delay
 		time = SDL_GetTicks();
@@ -306,7 +316,8 @@ Game::update(float delta)
 	}
 
 	//  El juego sigue en caso de conseguir el goal
-	if (goal > 0 && puntuacionActual >= goal) {
+	if (goal > 0 && puntuacionActual >= goal || pendingLevelUp) {
+		pendingLevelUp = false;
 		nivelActual++;
 		if (!loadLevel(to_string(nivelActual) + ".txt")) {
 			exit = true; // Activa el cierre limpio del bucle en Game::run
@@ -378,9 +389,34 @@ bool Game::checkCollision(const Rectangle& rect)
 		if (mariposa != nullptr) {
 			mariposa->Hit(rect);
 		}
+
+		Reward* premio = dynamic_cast<Reward*>(object);
+		if (premio != nullptr) {
+			premio->Hit(rect);
+		}
 	}
 
 	return false;
+}
+
+// Implementación de los métodos de Game para manejar recompensas temporalmente hasta que se agreguen al estado del juego.
+void Game::levelUp() {
+	pendingLevelUp = true;
+}
+
+void Game::slowDown()
+{
+	slowDownTimer = SLOW_DOWN_DURATION;
+}
+
+void Game::addExtraArrows(int amount) {
+	if (bow != nullptr) {
+		bow->setFlechas(bow->getFlechas() + amount);
+	}
+}
+
+void Game::pushObject(SceneObject* obj) {
+	objetosCargados.push_back(obj);
 }
 
 
