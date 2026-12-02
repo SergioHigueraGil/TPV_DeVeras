@@ -21,7 +21,7 @@ private:
 	void randomDir();
 
 public:
-	Butterfly(Rectangle position, Vector2D<> velocity, int butterflyColor, Texture* butterflyTexture, Game* game);
+	Butterfly(Rectangle position, Vector2D<> velocity, int butterflyColor, Texture* butterflyTexture, GameState* state);
 	~Butterfly();
 	bool Hit(const Rectangle&) override;
 	void render() const override;

@@ -11,7 +11,7 @@ private:
 	int numflechas;
 	bool armed;
 public:
-	Bow(Rectangle position, Vector2D<> velocity, int arrows, bool isArmed, Texture* bowTexture, Game* game, PlayState* state);
+	Bow(Rectangle position, Vector2D<> velocity, int arrows, bool isArmed, Texture* bowTexture, Game* game, GameState* state);
 	~Bow();
 
 	void handleEvent(const SDL_Event& event);

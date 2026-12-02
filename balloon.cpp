@@ -18,13 +18,14 @@ namespace {
 	constexpr float REWARD_SPAWN_OFFSET_Y = 30.0f;
 }
 
-Balloon::Balloon(Rectangle position, Vector2D<> velocity, int balloonColor, Texture* balloonTexture, PlayState* state)
+Balloon::Balloon(Rectangle position, Vector2D<> velocity, int balloonColor, Texture* balloonTexture, GameState* state, Game* game)
 {
 	posAndDim = position;
 	vel = velocity;
 	color = balloonColor;
 	textura = balloonTexture;
 	estado = state;
+	juego = game;
 	wasHit = false;
 	frame = 0;
 	frameTime = 0.0f;
@@ -46,9 +47,9 @@ bool Balloon::Hit(const Rectangle& collision)
 	frameTime = 0.0f;
 
 	// Probabilidad del 30% de soltar recompensa
-	if (juego->rando_rng(0.0f, 1.0f) < REWARD_DROP_CHANCE) {
+	if (getState()->rando_rng(0.0f, 1.0f) < REWARD_DROP_CHANCE) {
 		Reward::Type tipo;
-		float r = juego->rando_rng(0.0f, 1.0f);
+		float r = getState()->rando_rng(0.0f, 1.0f);
 
 		if (r < REWARD_TYPE_CHANCE) {
 			tipo = Reward::SLOW_DOWN;
@@ -63,7 +64,7 @@ bool Balloon::Hit(const Rectangle& collision)
 		// Creamos la recompensa en la posición actual del globo
 		Point2D<> spawnPos = posAndDim.getTopLeftCorner() + Vector2D<>(0.0f, REWARD_SPAWN_OFFSET_Y);
 		Rectangle rewardPos(spawnPos, REWARD_WIDTH, REWARD_HEIGHT);
-		juego->pushObject(new Reward(rewardPos, tipo, juego->getTexture(static_cast<int>(Game::REWARDS)), juego));
+		getState()->pushObject(new Reward(rewardPos, tipo, juego->getTexture(Game::TextureName::REWARDS), juego));
 	}
 
 
@@ -77,7 +78,7 @@ bool Balloon::update(float delta)
 		frameTime = SDL_GetTicks() + EXPLOSION_FRAME_DELAY;
 		++frame;
 		if (frame >= BALLOON_FRAME_COUNT) {
-			juego->restarGlobosCargados();
+			getState()->restarGlobosCargados();
 			return false;
 		}
 		return true; 
@@ -87,7 +88,7 @@ bool Balloon::update(float delta)
 
 	SDL_FRect posActual = posAndDim.to_sdl();
 	if (posActual.y + posActual.h <= 0) {
-		juego->restarGlobosCargados();
+		getState()->restarGlobosCargados();
 		return false;
 	}
 	return true;

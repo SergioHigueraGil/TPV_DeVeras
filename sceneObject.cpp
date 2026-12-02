@@ -6,5 +6,5 @@ bool SceneObject::Hit(const Rectangle& collision) {
 }
 
 PlayState* SceneObject::getState() const {
-	return dynamic_cast<PlayState*>(estado);
+	return static_cast<PlayState*>(estado);
 }

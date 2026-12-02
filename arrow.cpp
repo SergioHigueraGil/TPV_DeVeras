@@ -3,7 +3,7 @@
 
 using namespace std;
 
-Arrow::Arrow(Rectangle position, Vector2D<> velocity, Texture* arrowTexture, PlayState* state) {
+Arrow::Arrow(Rectangle position, Vector2D<> velocity, Texture* arrowTexture, GameState* state) {
 	posAndDim = position;
 	vel = velocity;
 	textura = arrowTexture;
@@ -22,7 +22,7 @@ bool Arrow::update(float dt) {
 	
 	//Detecta si sale de la pantalla
 	if (posActual.x > Game::WINDOW_WIDTH) {
-		juego->restarFlechasCargadas();
+		getState()->restarFlechasCargadas();
 		return false;
 	}
 	
@@ -34,9 +34,9 @@ bool Arrow::update(float dt) {
 		posActual.h);
 
 	// La flecha sigue avanzando aunque alcance uno o varios globos.
-	if (juego != nullptr) {
-		if(juego->checkCollision(punta)) {
-			juego->sumarPuntosGlobo(globosExplotados);
+	if (getState() != nullptr) {
+		if(getState()->checkCollision(punta)) {
+			getState()->sumarPuntosGlobo(globosExplotados);
 			globosExplotados++;
 		}
 	}

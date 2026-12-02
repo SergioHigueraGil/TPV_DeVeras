@@ -13,12 +13,13 @@ static constexpr int NUM_COLORES_GLOBOS = 7;
 class Balloon : public MobileObject{
 private:
 	//Atributos de ballon
+	Game* juego;
 	int color;
 	bool wasHit;
 	int frame;
 	float frameTime;
 public:
-	Balloon(Rectangle position, Vector2D<> velocity, int ballonColor, Texture* ballonTexture, PlayState* state);
+	Balloon(Rectangle position, Vector2D<> velocity, int ballonColor, Texture* ballonTexture, GameState* state, Game* game);
 	~Balloon();
 	bool Hit(const Rectangle&) override;
 	void render() const override;

@@ -22,7 +22,7 @@
 
 #include "game.h"
 
-PlayState::PlayState(Game* game) : exit(false) {
+PlayState::PlayState(Game* game){
 	juego = game;
 
 
@@ -214,13 +214,13 @@ bool PlayState::update(int delta) {
 		pendingLevelUp = false;
 		nivelActual++;
 		if (!loadLevel(to_string(nivelActual) + ".txt")) {
-			exit = true; // Activa el cierre limpio del bucle en Game::run
+			 // Activa el cierre limpio del bucle en Game::run
 		}
 	}
 
 	// El arco no tiene flechas y no quedan flechas en el aire
 	else if (bow->getFlechas() == 0 && numFlechasCargadas <= 0) {
-		exit = true;
+		
 	}
 	
 }

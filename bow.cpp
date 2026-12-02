@@ -6,7 +6,7 @@
 
 SDL_FRect TamPos;
 
-Bow::Bow(Rectangle position, Vector2D<> velocity, int arrows, bool isArmed, Texture* bowTexture, Game* game, PlayState* state)
+Bow::Bow(Rectangle position, Vector2D<> velocity, int arrows, bool isArmed, Texture* bowTexture, Game* game, GameState* state)
 {
     //Atributos del arco
     posAndDim = position;
@@ -62,15 +62,15 @@ void Bow::handleEvent(const SDL_Event& event)
             Rectangle cajaInicial(posInicial, 64.f, 16.f);
             Vector2D<> velInicial(12.f, 0.f);
 
-            GameObject* nuevaFlecha = new Arrow(cajaInicial, velInicial, juego->getTexture(2), juego);
+            GameObject* nuevaFlecha = new Arrow(cajaInicial, velInicial, juego->getTexture(Game::TextureName::ARROW), getState());
 
             Arrow* flecha = dynamic_cast<Arrow*>(nuevaFlecha);
 
             flecha->Disparar(posAndDim.to_sdl().x, posAndDim.to_sdl().y);
 
-            juego->pushArrow(flecha);
+            getState()->pushArrow(flecha);
 
-            juego->sumarFlechasCargadas();
+            getState()->sumarFlechasCargadas();
 
             gastarFlecha();
 

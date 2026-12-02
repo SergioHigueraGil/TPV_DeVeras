@@ -13,13 +13,13 @@ namespace {
 	constexpr float FALL_SPEED = 4.0f;             
 }
 
-Butterfly::Butterfly(Rectangle position, Vector2D<> velocity, int butterflyColor, Texture* butterflyTexture, Game* game)
+Butterfly::Butterfly(Rectangle position, Vector2D<> velocity, int butterflyColor, Texture* butterflyTexture, GameState* state)
 {
 	posAndDim = position;
 	vel = velocity;
 	color = butterflyColor;
 	textura = butterflyTexture;
-	juego = game;
+	estado = state;
 	wasHit = false;
 	frame = 0;
 	frameTime = 0.0f;
@@ -39,7 +39,7 @@ bool Butterfly::Hit(const Rectangle& collision)
 
 	wasHit = true;
 	vel = Vector2D<>{ 0.0f, FALL_SPEED };
-	juego->restarPuntosMariposa(PENALIZACION_MARIPOSA);
+	getState()->restarPuntosMariposa(PENALIZACION_MARIPOSA);
 	return true;
 }
 
@@ -62,8 +62,8 @@ bool Butterfly::update(float delta)
 	if (SDL_GetTicks() >= dirTimer) {
 		dirTimer = SDL_GetTicks() + DIR_CHANGE_DELAY;
 
-		float vx = juego->rando_rng(-2.5f, 2.5f);
-		float vy = juego->rando_rng(-2.5f, 2.5f);
+		float vx = getState()->rando_rng(-2.5f, 2.5f);
+		float vy = getState()->rando_rng(-2.5f, 2.5f);
 
 		Vector2D<> nuevaVel(vx, vy);
 		vel = nuevaVel;
