@@ -26,9 +26,13 @@ class Texture;
 /**
  * Clase principal del juego.
  */
-class Game
-{
+class Game : private GameStateMachine {
 public:
+	// Constantes
+	constexpr static const char* WINDOW_TITLE = "Bow & Arrow 1.0";
+	constexpr static const char* IMAGE_ROOT = "../assets/images/";
+	constexpr static const char* LEVEL_ROOT = "../assets/levels/";
+	constexpr static const char* SAVEFILE_ROOT = "../assets/";
 	// Número de actualizaciones por segundo
 	static constexpr int FRAME_RATE = 30;
 	// Periodo entre actualizaciones en milisegundos
@@ -57,6 +61,12 @@ private:
 	//Array de guardado de texturas
 	std::array<Texture*, NUM_TEXTURES> textures;
 
+	// Variable de salida de programa
+	bool exit;
+
+	// Variable de fin de juego
+	bool endGame;
+
 	// Dimensiones de la ventana
 	SDL_Window* window;
 	SDL_Renderer* renderer;
@@ -71,7 +81,9 @@ public:
 
 	SDL_Window* getWindow();
 
-	//using GameStateMachine::pushState;
+	using GameStateMachine::pushState;
+	using GameStateMachine::popState;
+	using GameStateMachine::replaceState;
 
 	// Obtiene una textura por su nombre
 	Texture* getTexture(TextureName name) const;
@@ -81,7 +93,7 @@ public:
 	// Ejecuta el bucle principal del juego
 	void run();
 
-	
+	void gameEnded();
 
 };
 

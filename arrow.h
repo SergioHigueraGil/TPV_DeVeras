@@ -9,7 +9,7 @@ private:
 	int globosExplotados = 0;
 public:
 	//Crea Arrow
-	Arrow(Rectangle position, Vector2D<> velocity, Texture* arrowTexture, Game* game);
+	Arrow(Rectangle position, Vector2D<> velocity, Texture* arrowTexture, PlayState* state);
 	~Arrow();
 
 	void render() const override;

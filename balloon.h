@@ -3,12 +3,12 @@
 #include "mobileObject.h"
 
 //Tamaño de frame de globo
-int const TAM_FRAME_GLOBO_X = 148/3;
-int const TAM_FRAME_GLOBO_Y = 164/3;
+static constexpr int TAM_FRAME_GLOBO_X = 148/3;
+static constexpr int TAM_FRAME_GLOBO_Y = 164/3;
 // Número de globos a generar 
-int const NUM_GLOBOS_A_GENERAR = 10;
+static constexpr int NUM_GLOBOS_A_GENERAR = 10;
 // Numero de colores de los globos
-int const NUM_COLORES_GLOBOS = 7;
+static constexpr int NUM_COLORES_GLOBOS = 7;
 
 class Balloon : public MobileObject{
 private:
@@ -18,7 +18,7 @@ private:
 	int frame;
 	float frameTime;
 public:
-	Balloon(Rectangle position, Vector2D<> velocity, int ballonColor, Texture* ballonTexture, Game* game);
+	Balloon(Rectangle position, Vector2D<> velocity, int ballonColor, Texture* ballonTexture, PlayState* state);
 	~Balloon();
 	bool Hit(const Rectangle&) override;
 	void render() const override;

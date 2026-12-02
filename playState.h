@@ -37,7 +37,6 @@ private:
 	int balDelay;
 	int balpoints;
 	int goal;
-	bool exit;
 	float slowDownTimer = 0.0f;
 
 	// Variable de seguimiento de tiempo
@@ -56,6 +55,7 @@ private:
 
 public:
 	PlayState(Game* game);
+	~PlayState();
 
 	bool update(int delta) override;
 	void render() const override; // Ver con el profe

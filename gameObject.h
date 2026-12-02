@@ -1,9 +1,9 @@
 #pragma once
-class Game;
+class GameState;
 
 class GameObject {
 protected:
-	Game* juego;
+	GameState* estado;
 public:
 	virtual void render() const = 0;
 	virtual bool update(float dt) = 0;

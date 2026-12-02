@@ -14,14 +14,10 @@
 
 #include "infobar.h"
 
+#include "sdlError.h"
+
 
 using namespace std;
-
-// Constantes
-constexpr const char* const WINDOW_TITLE = "Bow & Arrow 1.0";
-constexpr const char* IMAGE_ROOT = "../assets/images/";
-constexpr const char* LEVEL_ROOT = "../assets/levels/";
-constexpr const char* SAVEFILE_ROOT = "../assets/";
 
 
 // Estructura para especificar las texturas que hay que
@@ -60,7 +56,6 @@ Game::getTexture(TextureName name) const
 
 
 Game::Game()
-	: exit(false)
 {
 	// Carga SDL y crea la ventana con su renderizador
 	if (!SDL_Init(SDL_INIT_VIDEO))
@@ -89,251 +84,49 @@ Game::Game()
 		// TODO: liberar la memoria reservada
 		throw new SDLError();// relanza la excepción
 	}
-
-	
-
-	//Crea el arco
-	Point2D<> posArco(100.f, 300.f);
-	Rectangle Arco(posArco, 64.f, 64.f);
-	Vector2D<> velArco(0.f, 0.f);
-
-	bow = new Bow(Arco, velArco, flechasIniciales, true, textures[1], this);
-
-	objetosCargados.push_back(bow);
-
-	//Crea la infobar
-	infoBar = new InfoBar(0.f, 0.f, (float)WINDOW_WIDTH, 50.f, textures[DIGITS], this);
-
-	loadLevel(to_string(nivelActual) + ".txt");
-
-
 }
 
 Game::~Game()
 {
-	//Eliminamos todo lo que sobre
-	delete infoBar;
-
-	for (auto* object : objetosCargados) {
-		delete object;
-	}
-	objetosCargados.clear();
-
 	for (auto text : textures) {
 		delete text;
 	}
+	
 	SDL_DestroyRenderer(renderer);
 	SDL_DestroyWindow(window);
 	SDL_Quit();
 	// TODO: liberar la memoria reservada por la clase
 }
 
-void Game::loadSaveFile(const string& n) {
-	ifstream archivo(string(SAVEFILE_ROOT) + n);
 
-	if (!archivo.is_open()) throw std::runtime_error("No se pudo abrir el archivo de nivel: " + n);
-
-	int newFlechas;
-
-	string etiqueta;
-
-	int linea = 0;
-	try {
-		while (archivo >> etiqueta) {
-			linea++;
-			if(etiqueta == "Puntuacion") archivo >> puntuacionActual;
-			if (etiqueta == "Meta") archivo >> goal;
-			if (etiqueta == "FlechasRestantes") { 
-				archivo >> newFlechas; 
-				bow->setFlechas(newFlechas); 
-			}
-		}
-	}
-	catch (...) {
-		throw new FileFormatError(n, linea);
-	}
-
-}
-
-void Game::saveGame() {
-	ofstream archivo(string(SAVEFILE_ROOT) + "savefile.txt");
-	archivo << "Puntacion" << puntuacionActual << endl;
-	archivo <<  "Meta" << goal << endl;
-	archivo << "FlechasRestantes" << bow->getFlechas() << endl;
-}
-
-
-void
-Game::render() const
-{
-	SDL_SetRenderDrawColor(renderer, colorFondoJuego.r, colorFondoJuego.g, colorFondoJuego.b, colorFondoJuego.a);
-
-	SDL_RenderClear(renderer);
-
-	//Renderizamos todos los objetos
-	for (SceneObject* object : objetosCargados) {
-		object->render();
-	}
-	
-
-	//Renderizamos la infobar
-	if (infoBar != nullptr && bow != nullptr) {
-		infoBar->render();
-	}
-
-	SDL_RenderPresent(renderer);
-}
-
-void
-Game::update(float delta)
-{
-	if (slowDownTimer > 0.0f) {
-		slowDownTimer -= delta;
-		delta *= SLOW_DOWN_FACTOR;
-	}
-
-	//Bucle de generación de globos
-	if (numGlobosCargados < NUM_GLOBOS_A_GENERAR && SDL_GetTicks() - time > balDelay) {
-		// Generación de posición de inicio (horizontal) y velocidad del globo
-		rando_rng(WINDOW_WIDTH / 3, WINDOW_WIDTH - TAM_FRAME_GLOBO_X);
-		Point2D<> posGlobo(rando, WINDOW_HEIGHT);
-		Rectangle Globo(posGlobo, TAM_FRAME_GLOBO_X, TAM_FRAME_GLOBO_Y);
-		rando_rng(-4.f, -1.f);
-		Vector2D<> velGlobo(0.f, rando);
-
-		// Generación de color aleatorio
-		rando_rng(0, 6);
-		SceneObject* globo = new Balloon(Globo, velGlobo, rando, textures[3], this);
-
-		// Inserción del globo en la lista deobjetos cargados de game
-		objetosCargados.push_back(globo);
-		numGlobosCargados++;
-
-
-
-		// Reinicio del tiempo de delay
-		time = SDL_GetTicks();
-	}
-
-	//Mueve flechas y las elimina
-	for (auto it = objetosCargados.begin(); it != objetosCargados.end();) {
-
-		if (!((*it)->update(delta))) {
-			delete* it;
-			it = objetosCargados.erase(it);
-		}
-		else {
-			++it;
-		}
-
-	}
-
-	if (infoBar != nullptr) {
-		infoBar->update(delta);
-	}
-
-	//  El juego sigue en caso de conseguir el goal
-	if (goal > 0 && puntuacionActual >= goal || pendingLevelUp) {
-		pendingLevelUp = false;
-		nivelActual++;
-		if (!loadLevel(to_string(nivelActual) + ".txt")) {
-			exit = true; // Activa el cierre limpio del bucle en Game::run
-		}
-	}
-
-	// El arco no tiene flechas y no quedan flechas en el aire
-	else if (bow->getFlechas() == 0 && numFlechasCargadas<=0) {
-		exit = true; 
-	}
-}
 void
 Game::run()
 {
-	while (!exit) {
+	pushState(new PlayState(this));
 
-		update(0.016f);
-		SDL_Delay(16);
+	exit = false;
 
-		render();
-		handleEvents();
-	}
-}
+	endGame = false;
 
+	while (!endGame && !empty()) {
 
+		// 1. Recoger eventos de SDL.
+		SDL_Event event;
 
-void
-Game::handleEvents()
-{
-	SDL_Event event;
-	//Maneja los evento de salida o de objetos
-	while (SDL_PollEvent(&event)) {
-		if (event.type == SDL_EVENT_QUIT)
-			exit = true;
+		while (SDL_PollEvent(&event)) {
 
-		if (bow != nullptr) {
-			bow->handleEvent(event);
-		}
-
-		// Eventos de carga y guardado de partida
-		if (event.key.key == SDLK_O &&
-			(event.key.mod & SDL_KMOD_CTRL)) {
-			loadSaveFile("savefile.txt");
-		}
-
-		if (event.key.key == SDLK_S &&
-			(event.key.mod & SDL_KMOD_CTRL)) {
-			saveGame();
-		}
-
-	}
-}
-
-void Game::pushArrow(Arrow* flecha) {
-	objetosCargados.push_back(flecha);
-}
-
-bool Game::checkCollision(const Rectangle& rect)
-{
-	//Comprueba la colisión
-	for (SceneObject* object : objetosCargados) {
-		Balloon* globo = dynamic_cast<Balloon*>(object);
-		if (globo != nullptr && globo->Hit(rect)) {
-			return true;
-		}
-
-
-		Butterfly* mariposa = dynamic_cast<Butterfly*>(object);
-		if (mariposa != nullptr) {
-			mariposa->Hit(rect);
-		}
-
-		Reward* premio = dynamic_cast<Reward*>(object);
-		if (premio != nullptr) {
-			premio->Hit(rect);
+			if (event.type == SDL_EVENT_QUIT) {
+				exit = true;
+			}
+			else {
+				handleEvent(event);
+			}
 		}
 	}
 
-	return false;
-}
-
-// Implementación de los métodos de Game para manejar recompensas temporalmente hasta que se agreguen al estado del juego.
-void Game::levelUp() {
-	pendingLevelUp = true;
-}
-
-void Game::slowDown()
-{
-	slowDownTimer = SLOW_DOWN_DURATION;
-}
-
-void Game::addExtraArrows(int amount) {
-	if (bow != nullptr) {
-		bow->setFlechas(bow->getFlechas() + amount);
-	}
-}
-
-void Game::pushObject(SceneObject* obj) {
-	objetosCargados.push_back(obj);
+	SDL_Delay(16);
+	update(0.016f);
+	render(); 
 }
 
 

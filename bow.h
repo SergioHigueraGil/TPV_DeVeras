@@ -6,13 +6,12 @@
 
 class Bow : public SceneObject{
 private:
+	Game* juego;
 	Vector2D<> vel;
 	int numflechas;
 	bool armed;
-
-
 public:
-	Bow(Rectangle position, Vector2D<> velocity, int arrows, bool isArmed, Texture* bowTexture, Game* game);
+	Bow(Rectangle position, Vector2D<> velocity, int arrows, bool isArmed, Texture* bowTexture, Game* game, PlayState* state);
 	~Bow();
 
 	void handleEvent(const SDL_Event& event);

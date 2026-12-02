@@ -10,14 +10,15 @@ using namespace std;
 
 class GameState {
 protected:
-	list<GameObject*> objetosJuego; // A veces da error de no encontrar GameObject no se porqué
-	list<EventHandler*> manejadoresEventos;
+	list<GameObject*> objetosCargados;
+	list<EventHandler*> eventHandlers;
 	Game* juego;
 public:
 	virtual bool update(int delta);
 	virtual void render() const;
 	virtual void handleEvent(SDL_Event&);
 	virtual void eventListener(const SDL_Event&);
+	virtual void addEventListener(EventHandler* handler);
 	virtual void addObject();
 	Game* getGame() const;
 };

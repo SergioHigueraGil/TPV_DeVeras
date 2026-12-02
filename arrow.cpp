@@ -3,11 +3,11 @@
 
 using namespace std;
 
-Arrow::Arrow(Rectangle position, Vector2D<> velocity, Texture* arrowTexture, Game* game) {
-	this->posAndDim = position;
-	this->vel = velocity;
-	this->textura = arrowTexture;
-	this->juego = game;
+Arrow::Arrow(Rectangle position, Vector2D<> velocity, Texture* arrowTexture, PlayState* state) {
+	posAndDim = position;
+	vel = velocity;
+	textura = arrowTexture;
+	estado = state;
 }
 
 Arrow::~Arrow() {
