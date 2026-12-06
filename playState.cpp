@@ -162,11 +162,13 @@ void PlayState::render() const {
 	//Renderiza el fondo
 	SDL_SetRenderDrawColor(juego->getRenderer(), colorFondoJuego.r, colorFondoJuego.g, colorFondoJuego.b, colorFondoJuego.a);
 
+	SDL_RenderClear(juego->getRenderer());
+
 	// Renderiza todos los objetos cargados
 	GameState::render();
 
+	SDL_RenderPresent(juego->getRenderer());
 
-	SDL_RenderClear(juego->getRenderer());
 }
 
 bool PlayState::update(int delta) {
@@ -207,10 +209,9 @@ bool PlayState::update(int delta) {
 		pendingLevelUp = false;
 		nivelActual++;
 		if (!loadLevel(to_string(nivelActual) + ".txt")) {
-			 // Activa el cierre limpio del bucle en Game::run
+			
 		}
 	}
-
 	// El arco no tiene flechas y no quedan flechas en el aire
 	else if (bow->getFlechas() == 0 && numFlechasCargadas <= 0) {
 		

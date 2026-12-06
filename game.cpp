@@ -114,11 +114,11 @@ Game::run()
 				handleEvent(event);
 			}
 		}
-	}
 
-	SDL_Delay(16);
-	update(0.016f);
-	render(); 
+		SDL_Delay(16);
+		update(0.016f);
+		render();
+	}
 }
 
 
