@@ -1,46 +1,34 @@
 #include "playState.h"
-
 #include <fstream>
-
 #include <stdexcept>
-
 #include "fileFormatError.h"
-
 #include "fileNotFound.h"
-
 #include "sdlError.h"
-
 #include "reward.h"
-
 #include "balloon.h"
-
 #include "infobar.h"
-
 #include "bow.h"
-
 #include "butterfly.h"
-
 #include "game.h"
-
 #include "eventHandler.h"
 
 class SceneObject;
 
 PlayState::PlayState(Game* game){
-	estado = game;
-
+	
+	juego = game;
 
 	//Crea el arco
 	Point2D<> posArco(100.f, 300.f);
 	Rectangle Arco(posArco, 64.f, 64.f);
 	Vector2D<> velArco(0.f, 0.f);
 
-	bow = new Bow(Arco, velArco, flechasIniciales, true, estado->getTexture(Game::TextureName::BOW), estado, this);
+	bow = new Bow(Arco, velArco, flechasIniciales, true, juego->getTexture(Game::TextureName::BOW), juego, this);
 
 	objetosCargados.push_back(bow);
 
 	//Crea la infobar
-	infoBar = new InfoBar(0.f, 0.f, (float)Game::WINDOW_WIDTH, 50.f, estado->getTexture(Game::TextureName::DIGITS), estado, this);
+	infoBar = new InfoBar(0.f, 0.f, (float)Game::WINDOW_WIDTH, 50.f, juego->getTexture(Game::TextureName::DIGITS), juego, this);
 
 	loadLevel(to_string(nivelActual) + ".txt");
 }
@@ -121,7 +109,7 @@ bool PlayState::loadLevel(const string& n) {
 			Vector2D<> vel(rando_rng(-2.f, 2.f), rando_rng(-2.f, 2.f));
 			int color = static_cast<int>(rando_rng(0, 3));
 
-			objetosCargados.push_back(new Butterfly(rect, vel, color, estado->getTexture(Game::TextureName::BUTTERFLY), this));
+			objetosCargados.push_back(new Butterfly(rect, vel, color, juego->getTexture(Game::TextureName::BUTTERFLY), this));
 		}
 
 		if (bow != nullptr) {
@@ -172,13 +160,13 @@ void PlayState::saveGame() {
 void PlayState::render() const {
 
 	//Renderiza el fondo
-	SDL_SetRenderDrawColor(estado->getRenderer(), colorFondoJuego.r, colorFondoJuego.g, colorFondoJuego.b, colorFondoJuego.a);
+	SDL_SetRenderDrawColor(juego->getRenderer(), colorFondoJuego.r, colorFondoJuego.g, colorFondoJuego.b, colorFondoJuego.a);
 
 	// Renderiza todos los objetos cargados
 	GameState::render();
 
 
-	SDL_RenderClear(estado->getRenderer());
+	SDL_RenderClear(juego->getRenderer());
 }
 
 bool PlayState::update(int delta) {
@@ -201,7 +189,7 @@ bool PlayState::update(int delta) {
 
 		// Generación de color aleatorio
 		rando_rng(0, 6);
-		SceneObject* globo = new Balloon(Globo, velGlobo, rando, estado->getTexture(Game::TextureName::BALLOON), estado, this);
+		SceneObject* globo = new Balloon(Globo, velGlobo, rando, juego->getTexture(Game::TextureName::BALLOON), juego, this);
 
 		// Inserción del globo en la lista deobjetos cargados de game
 		objetosCargados.push_back(globo);

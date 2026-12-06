@@ -65,7 +65,7 @@ bool Balloon::Hit(const Rectangle& collision)
 		// Creamos la recompensa en la posición actual del globo
 		Point2D<> spawnPos = posAndDim.getTopLeftCorner() + Vector2D<>(0.0f, REWARD_SPAWN_OFFSET_Y);
 		Rectangle rewardPos(spawnPos, REWARD_WIDTH, REWARD_HEIGHT);
-		getState()->pushObject(new Reward(rewardPos, tipo, getState()->getTexture(Game::TextureName::REWARDS), estado));
+		getState()->pushObject(new Reward(rewardPos, tipo, juego->getTexture(Game::TextureName::REWARDS), getState()));
 	}
 
 

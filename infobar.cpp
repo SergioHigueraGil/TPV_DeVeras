@@ -1,8 +1,7 @@
 #include "infobar.h"
 #include "texture.h"
 #include "game.h"
-
-class GameState;
+#include "playState.h"
 
 
 InfoBar::InfoBar(float x, float y, float ancho, float alto, Texture* digitsTex, Game* game, GameState* state)

@@ -12,7 +12,7 @@ class GameState {
 protected:
 	list<GameObject*> objetosCargados;
 	list<EventHandler*> eventHandlers;
-	Game* estado;
+	Game* juego;
 public:
 	virtual bool update(int delta);
 	virtual void render() const;

@@ -26,5 +26,5 @@ void GameState::addEventListener(EventHandler* handler) {
 }
 
 Game* GameState::getGame() const {
-	return estado;
+	return juego;
 }

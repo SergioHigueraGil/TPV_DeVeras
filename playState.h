@@ -1,16 +1,17 @@
 #pragma once
 #include <random>
 #include "gameState.h"
-#include "sceneObject.h"
 #include "bow.h"
 #include "infobar.h"
 #include "arrow.h"
 #include "balloon.h"
 
+class SceneObject;
 
 // TOADD: lista de objetos de escena y colision
 class PlayState : public GameState {
 private:
+
 	//Puntuación
 	int puntuacionActual = 0;
 
@@ -27,8 +28,6 @@ private:
 	//Datos que extraer de mi archivo
 	int nivelActual = 1;
 	bool pendingLevelUp = false;
-	void clearLevel();
-	bool tryLoadNextLevel();
 	SDL_Color colorFondoJuego;
 	int flechasIniciales;
 	int balDelay;
@@ -57,7 +56,6 @@ public:
 	bool update(int delta) override;
 	void render() const override; // Ver con el profe
 	void handleEvent(const SDL_Event& event) override; // Esto tambn
-	
 	void eventListener(const SDL_Event& event) override;
 	void addObject() override;
 
@@ -83,8 +81,6 @@ public:
 
 	//Generador de numeros aleatorios
 	float rando_rng(float menor, float mayor);
-
-	Texture* getTexture(int);
 
 	void pushArrow(Arrow*);
 
