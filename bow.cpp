@@ -7,7 +7,7 @@
 
 SDL_FRect TamPos;
 
-Bow::Bow(Rectangle position, Vector2D<> velocity, int arrows, bool isArmed, Texture* bowTexture, Game* game, GameState* state)
+Bow::Bow(Rectangle position, Vector2D<> velocity, int arrows, bool isArmed, Texture* bowTexture, Game* game, PlayState* state)
 {
     //Atributos del arco
     posAndDim = position;

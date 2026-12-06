@@ -4,6 +4,8 @@
 
 class Game;
 
+class PlayState;
+
 //Tamaño de frame de globo
 static constexpr int TAM_FRAME_GLOBO_X = 148/3;
 static constexpr int TAM_FRAME_GLOBO_Y = 164/3;
@@ -14,14 +16,15 @@ static constexpr int NUM_COLORES_GLOBOS = 7;
 
 class Balloon : public MobileObject{
 private:
-	//Atributos de ballon
+	//Atributos de balloon
+	PlayState* estado;
 	Game* juego;
 	int color;
 	bool wasHit;
 	int frame;
 	float frameTime;
 public:
-	Balloon(Rectangle position, Vector2D<> velocity, int ballonColor, Texture* ballonTexture, Game* game, GameState* state);
+	Balloon(Rectangle position, Vector2D<> velocity, int ballonColor, Texture* ballonTexture, Game* game, PlayState* state);
 	~Balloon();
 	bool Hit(const Rectangle&) override;
 	void render() const override;

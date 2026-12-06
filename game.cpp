@@ -40,8 +40,7 @@ SDL_Window* Game::getWindow(){
 
 SDL_Renderer* Game::getRenderer() const { return renderer; }
 
-inline Texture*
-Game::getTexture(TextureName name) const
+Texture* Game::getTexture(TextureName name) const
 {
 	return textures[name];
 }

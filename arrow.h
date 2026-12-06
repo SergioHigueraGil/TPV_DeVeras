@@ -1,6 +1,8 @@
 #pragma once
 #include "mobileObject.h"
 
+class PlayState;
+
 constexpr float BOW_OFFSET_X = 20.f;
 constexpr float BOW_OFFSET_Y = 24.f;
 
@@ -9,7 +11,7 @@ private:
 	int globosExplotados = 0;
 public:
 	//Crea Arrow
-	Arrow(Rectangle position, Vector2D<> velocity, Texture* arrowTexture, GameState* state);
+	Arrow(Rectangle position, Vector2D<> velocity, Texture* arrowTexture, PlayState* state);
 	~Arrow();
 
 	void render() const override;

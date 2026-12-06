@@ -4,7 +4,7 @@
 
 using namespace std;
 
-Arrow::Arrow(Rectangle position, Vector2D<> velocity, Texture* arrowTexture, GameState* state) {
+Arrow::Arrow(Rectangle position, Vector2D<> velocity, Texture* arrowTexture, PlayState* state) {
 	posAndDim = position;
 	vel = velocity;
 	textura = arrowTexture;

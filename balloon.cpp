@@ -19,7 +19,7 @@ namespace {
 	constexpr float REWARD_SPAWN_OFFSET_Y = 30.0f;
 }
 
-Balloon::Balloon(Rectangle position, Vector2D<> velocity, int balloonColor, Texture* balloonTexture, Game* game, GameState* state)
+Balloon::Balloon(Rectangle position, Vector2D<> velocity, int balloonColor, Texture* balloonTexture, Game* game, PlayState* state)
 {
 	posAndDim = position;
 	vel = velocity;
