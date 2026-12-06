@@ -31,12 +31,12 @@ PlayState::PlayState(Game* game){
 	Rectangle Arco(posArco, 64.f, 64.f);
 	Vector2D<> velArco(0.f, 0.f);
 
-	bow = new Bow(Arco, velArco, flechasIniciales, true, juego->getTexture(Game::TextureName::BOW), juego);
+	bow = new Bow(Arco, velArco, flechasIniciales, true, juego->getTexture(Game::TextureName::BOW), juego, this);
 
 	objetosCargados.push_back(bow);
 
 	//Crea la infobar
-	infoBar = new InfoBar(0.f, 0.f, (float)Game::WINDOW_WIDTH, 50.f, juego->getTexture(Game::TextureName::DIGITS), juego);
+	infoBar = new InfoBar(0.f, 0.f, (float)Game::WINDOW_WIDTH, 50.f, juego->getTexture(Game::TextureName::DIGITS), juego, this);
 
 	loadLevel(to_string(nivelActual) + ".txt");
 }
@@ -117,7 +117,7 @@ bool PlayState::loadLevel(const string& n) {
 			Vector2D<> vel(rando_rng(-2.f, 2.f), rando_rng(-2.f, 2.f));
 			int color = static_cast<int>(rando_rng(0, 3));
 
-			objetosCargados.push_back(new Butterfly(rect, vel, color, juego->getTexture(Game::TextureName::BUTTERFLY), juego));
+			objetosCargados.push_back(new Butterfly(rect, vel, color, juego->getTexture(Game::TextureName::BUTTERFLY), this));
 		}
 
 		if (bow != nullptr) {
@@ -156,7 +156,6 @@ void PlayState::loadSaveFile(const string& n) {
 	catch (...) {
 		throw new FileFormatError(n, linea);
 	}
-
 }
 
 void PlayState::saveGame() {
@@ -196,7 +195,7 @@ bool PlayState::update(int delta) {
 
 		// Generación de color aleatorio
 		rando_rng(0, 6);
-		SceneObject* globo = new Balloon(Globo, velGlobo, rando, juego->getTexture(Game::TextureName::BALLOON), juego);
+		SceneObject* globo = new Balloon(Globo, velGlobo, rando, juego->getTexture(Game::TextureName::BALLOON), juego, this);
 
 		// Inserción del globo en la lista deobjetos cargados de game
 		objetosCargados.push_back(globo);

@@ -19,7 +19,7 @@ private:
 	int frame;
 	float frameTime;
 public:
-	Balloon(Rectangle position, Vector2D<> velocity, int ballonColor, Texture* ballonTexture, GameState* state, Game* game);
+	Balloon(Rectangle position, Vector2D<> velocity, int ballonColor, Texture* ballonTexture, Game* game, GameState* state);
 	~Balloon();
 	bool Hit(const Rectangle&) override;
 	void render() const override;
