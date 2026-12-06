@@ -30,6 +30,8 @@ PlayState::PlayState(Game* game){
 	//Crea la infobar
 	infoBar = new InfoBar(0.f, 0.f, (float)Game::WINDOW_WIDTH, 50.f, juego->getTexture(Game::TextureName::DIGITS), juego, this);
 
+	objetosCargados.push_back(infoBar);
+
 	loadLevel(to_string(nivelActual) + ".txt");
 }
 
@@ -171,7 +173,7 @@ void PlayState::render() const {
 
 }
 
-bool PlayState::update(int delta) {
+bool PlayState::update(float delta) {
 
 	GameState::update(delta);
 

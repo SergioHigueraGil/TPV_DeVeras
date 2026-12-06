@@ -8,7 +8,7 @@ void GameState::render() const {
 	}
 }
 
-bool GameState::update(int delta) {
+bool GameState::update(float delta) {
 	for (auto it = objetosCargados.begin(); it != objetosCargados.end(); ++it) {
 		(*it)->update(delta);
 	}

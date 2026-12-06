@@ -14,7 +14,7 @@ protected:
 	list<EventHandler*> eventHandlers;
 	Game* juego;
 public:
-	virtual bool update(int delta);
+	virtual bool update(float delta);
 	virtual void render() const;
 	virtual void handleEvent(const SDL_Event&);
 	//virtual void eventListener(const SDL_Event&);

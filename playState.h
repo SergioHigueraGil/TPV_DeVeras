@@ -53,7 +53,7 @@ public:
 	PlayState(Game* game);
 	~PlayState();
 
-	bool update(int delta) override;
+	bool update(float delta) override;
 	void render() const override; // Ver con el profe
 	void handleEvent(const SDL_Event& event) override; // Esto tambn
 	//void eventListener(const SDL_Event& event) override;

@@ -17,7 +17,6 @@ static constexpr int NUM_COLORES_GLOBOS = 7;
 class Balloon : public MobileObject{
 private:
 	//Atributos de balloon
-	PlayState* estado;
 	Game* juego;
 	int color;
 	bool wasHit;

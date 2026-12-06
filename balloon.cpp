@@ -28,7 +28,7 @@ Balloon::Balloon(Rectangle position, Vector2D<> velocity, int balloonColor, Text
 	juego = game;
 	estado = state;
 	wasHit = false;
-	frame = 0;
+	frame = 0; 
 	frameTime = 0.0f;
 }
 
