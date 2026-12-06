@@ -1,12 +1,14 @@
 #include "infobar.h"
 #include "texture.h"
 #include "game.h"
-#include "playState.h"
 
-InfoBar::InfoBar(float x, float y, float ancho, float alto, Texture* digitsTex, Game* game, PlayState* state)
+class GameState;
+
+
+InfoBar::InfoBar(float x, float y, float ancho, float alto, Texture* digitsTex, Game* game, GameState* state)
     : Digitos(digitsTex), flechas(0), puntos(0)
 {
-    
+    juego = game;
     estado = state;
     Recta = { x, y, ancho, alto };
     Fondo = { 215, 215, 215, 200 };
@@ -18,7 +20,7 @@ InfoBar::~InfoBar() {
 
 bool InfoBar::update(float dt) {
     puntos = getState()->getPuntuacion();
-    flechas = juego->getFlechas();
+    flechas = getState()->getFlechas();
     return true;
 }
 

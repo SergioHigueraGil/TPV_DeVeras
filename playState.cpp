@@ -22,8 +22,12 @@
 
 #include "game.h"
 
+#include "eventHandler.h"
+
+class SceneObject;
+
 PlayState::PlayState(Game* game){
-	juego = game;
+	estado = game;
 
 
 	//Crea el arco
@@ -31,12 +35,12 @@ PlayState::PlayState(Game* game){
 	Rectangle Arco(posArco, 64.f, 64.f);
 	Vector2D<> velArco(0.f, 0.f);
 
-	bow = new Bow(Arco, velArco, flechasIniciales, true, juego->getTexture(Game::TextureName::BOW), juego, this);
+	bow = new Bow(Arco, velArco, flechasIniciales, true, estado->getTexture(Game::TextureName::BOW), estado, this);
 
 	objetosCargados.push_back(bow);
 
 	//Crea la infobar
-	infoBar = new InfoBar(0.f, 0.f, (float)Game::WINDOW_WIDTH, 50.f, juego->getTexture(Game::TextureName::DIGITS), juego, this);
+	infoBar = new InfoBar(0.f, 0.f, (float)Game::WINDOW_WIDTH, 50.f, estado->getTexture(Game::TextureName::DIGITS), estado, this);
 
 	loadLevel(to_string(nivelActual) + ".txt");
 }
@@ -117,7 +121,7 @@ bool PlayState::loadLevel(const string& n) {
 			Vector2D<> vel(rando_rng(-2.f, 2.f), rando_rng(-2.f, 2.f));
 			int color = static_cast<int>(rando_rng(0, 3));
 
-			objetosCargados.push_back(new Butterfly(rect, vel, color, juego->getTexture(Game::TextureName::BUTTERFLY), this));
+			objetosCargados.push_back(new Butterfly(rect, vel, color, estado->getTexture(Game::TextureName::BUTTERFLY), this));
 		}
 
 		if (bow != nullptr) {
@@ -168,16 +172,18 @@ void PlayState::saveGame() {
 void PlayState::render() const {
 
 	//Renderiza el fondo
-	SDL_SetRenderDrawColor(juego->getRenderer(), colorFondoJuego.r, colorFondoJuego.g, colorFondoJuego.b, colorFondoJuego.a);
+	SDL_SetRenderDrawColor(estado->getRenderer(), colorFondoJuego.r, colorFondoJuego.g, colorFondoJuego.b, colorFondoJuego.a);
 
 	// Renderiza todos los objetos cargados
 	GameState::render();
 
 
-	SDL_RenderClear(juego->getRenderer());
+	SDL_RenderClear(estado->getRenderer());
 }
 
 bool PlayState::update(int delta) {
+
+	GameState::update(delta);
 
 	if (slowDownTimer > 0.0f) {
 		slowDownTimer -= delta;
@@ -195,7 +201,7 @@ bool PlayState::update(int delta) {
 
 		// Generación de color aleatorio
 		rando_rng(0, 6);
-		SceneObject* globo = new Balloon(Globo, velGlobo, rando, juego->getTexture(Game::TextureName::BALLOON), juego, this);
+		SceneObject* globo = new Balloon(Globo, velGlobo, rando, estado->getTexture(Game::TextureName::BALLOON), estado, this);
 
 		// Inserción del globo en la lista deobjetos cargados de game
 		objetosCargados.push_back(globo);
@@ -222,9 +228,11 @@ bool PlayState::update(int delta) {
 		
 	}
 	
+	if (exit) return false;
+	return true;
 }
 
-void PlayState::handleEvent(SDL_Event& event) {
+void PlayState::handleEvent(const SDL_Event& event) {
 	GameState::handleEvent(event);
 
 	if (bow != nullptr) {
@@ -250,7 +258,7 @@ void PlayState::pushArrow(Arrow* flecha) {
 bool PlayState::checkCollision(const Rectangle& rect)
 {
 	//Comprueba la colisión
-	for (SceneObject* object : objetosCargados) {
+	for (GameObject* object : objetosCargados) {
 		Balloon* globo = dynamic_cast<Balloon*>(object);
 		if (globo != nullptr && globo->Hit(rect)) {
 			return true;

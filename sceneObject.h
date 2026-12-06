@@ -1,8 +1,9 @@
 #pragma once
 #include "rectangle.h"
 #include "gameObject.h"
-#include "playState.h"
 #include "texture.h"
+
+class PlayState;
 
 class SceneObject : public GameObject{
 protected:

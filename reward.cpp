@@ -1,11 +1,13 @@
 #include "reward.h"
 #include "game.h"
+#include "gameState.h"
+#include "playState.h"
 
-Reward::Reward(Rectangle position, Type rewardType, Texture* rewardTexture, Game* game)
+Reward::Reward(Rectangle position, Type rewardType, Texture* rewardTexture, GameState* game)
 {
     posAndDim = position;
     textura = rewardTexture;
-    juego = game;
+    estado = game;
     type = rewardType;
     frame = 0;
     frameTime = 0.0f;
@@ -22,13 +24,13 @@ bool Reward::Hit(const Rectangle& collision)
     alive = false;
 
     if (type == LEVEL_UP) {
-        juego->levelUp();
+        getState()->levelUp();
     }
     else if (type == EXTRA_ARROWS) {
-        juego->addExtraArrows(EXTRA_ARROWS_AMOUNT);
+        getState()->addExtraArrows(EXTRA_ARROWS_AMOUNT);
     }
     else if (type == SLOW_DOWN) {
-        juego->slowDown();
+        getState()->slowDown();
     }
 
     return true;

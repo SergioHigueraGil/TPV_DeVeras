@@ -3,6 +3,10 @@
 #include "rectangle.h"
 #include "vector2D.h"
 #include "sceneObject.h"
+#include "texture.h"
+#include "eventHandler.h"
+
+class Game;
 
 class Bow : public SceneObject{
 private:

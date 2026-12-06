@@ -2,6 +2,8 @@
 #include <vector>
 #include "mobileObject.h"
 
+class Game;
+
 //Tamaño de frame de globo
 static constexpr int TAM_FRAME_GLOBO_X = 148/3;
 static constexpr int TAM_FRAME_GLOBO_Y = 164/3;

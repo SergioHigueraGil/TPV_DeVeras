@@ -11,9 +11,6 @@
 // TOADD: lista de objetos de escena y colision
 class PlayState : public GameState {
 private:
-	// Lista de todos los objetos cargados
-	std::list<SceneObject*> objetosCargados;
-
 	//Puntuación
 	int puntuacionActual = 0;
 
@@ -59,9 +56,9 @@ public:
 
 	bool update(int delta) override;
 	void render() const override; // Ver con el profe
-	void handleEvent(SDL_Event& event) override; // Esto tambn
+	void handleEvent(const SDL_Event& event) override; // Esto tambn
 	
-	void eventListener(const SDL_Event&) override;
+	void eventListener(const SDL_Event& event) override;
 	void addObject() override;
 
 	int getPuntuacion() const;

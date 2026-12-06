@@ -1,5 +1,6 @@
 #include "gameState.h"
 #include "gameObject.h"
+#include "eventHandler.h"
 
 void GameState::render() const {
 	for (auto it = objetosCargados.begin(); it != objetosCargados.end(); ++it) {
@@ -14,9 +15,9 @@ bool GameState::update(int delta) {
 	return true;
 }
 
-void GameState::handleEvent(SDL_Event& event) {
+void GameState::handleEvent(const SDL_Event& event) {
 	for (auto it = eventHandlers.begin(); it != eventHandlers.end(); ++it) {
-		// TODO: Meter aqui lo del handleEvent
+		(*it)->handleEvent(event);
 	}
 }
 
@@ -25,5 +26,5 @@ void GameState::addEventListener(EventHandler* handler) {
 }
 
 Game* GameState::getGame() const {
-	return juego;
+	return estado;
 }

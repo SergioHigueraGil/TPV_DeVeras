@@ -1,5 +1,6 @@
 #pragma once
 #include "sceneObject.h"
+#include "gameState.h"
 
 class Reward : public SceneObject {
 public:
@@ -23,7 +24,7 @@ private:
     bool alive = true;
 
 public:
-    Reward(Rectangle position, Type rewardType, Texture* rewardTexture, Game* game);
+    Reward(Rectangle position, Type rewardType, Texture* rewardTexture, GameState* state);
     virtual ~Reward() = default;
 
     bool update(float delta) override;

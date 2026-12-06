@@ -1,5 +1,7 @@
 #include "sceneObject.h"
 
+class PlayState;
+
 bool SceneObject::Hit(const Rectangle& collision) {
 	if (!posAndDim.hasIntersection(collision)) return false;
 	return true;

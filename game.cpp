@@ -1,20 +1,13 @@
 #include "game.h"
-
 #include <string>
-
 #include <SDL3_image/SDL_image.h>
-
 #include "texture.h"
-
 #include "bow.h"
-
 #include <list>
-
 #include <random>
-
 #include "infobar.h"
-
 #include "sdlError.h"
+#include "playState.h"
 
 
 using namespace std;

@@ -3,6 +3,7 @@
 #include "texture.h"
 #include "bow.h"
 #include "game.h"
+#include "playState.h"
 
 SDL_FRect TamPos;
 

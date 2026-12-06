@@ -4,6 +4,7 @@
 #include "balloon.h"
 #include "game.h"
 #include "reward.h"
+#include "playState.h"
 
 using namespace std;
 
@@ -24,8 +25,8 @@ Balloon::Balloon(Rectangle position, Vector2D<> velocity, int balloonColor, Text
 	vel = velocity;
 	color = balloonColor;
 	textura = balloonTexture;
-	estado = state;
 	juego = game;
+	estado = state;
 	wasHit = false;
 	frame = 0;
 	frameTime = 0.0f;
@@ -64,7 +65,7 @@ bool Balloon::Hit(const Rectangle& collision)
 		// Creamos la recompensa en la posición actual del globo
 		Point2D<> spawnPos = posAndDim.getTopLeftCorner() + Vector2D<>(0.0f, REWARD_SPAWN_OFFSET_Y);
 		Rectangle rewardPos(spawnPos, REWARD_WIDTH, REWARD_HEIGHT);
-		getState()->pushObject(new Reward(rewardPos, tipo, juego->getTexture(Game::TextureName::REWARDS), juego));
+		getState()->pushObject(new Reward(rewardPos, tipo, getState()->getTexture(Game::TextureName::REWARDS), estado));
 	}
 
 
