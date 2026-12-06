@@ -10,7 +10,11 @@ void GameState::render() const {
 
 bool GameState::update(float delta) {
 	for (auto it = objetosCargados.begin(); it != objetosCargados.end(); ++it) {
-		(*it)->update(delta);
+		if (!(*it)->update(delta)) {
+			delete* it;
+			it = objetosCargados.erase(it);
+		}
+		
 	}
 	return true;
 }

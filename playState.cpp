@@ -75,7 +75,7 @@ bool PlayState::loadLevel(const string& n) {
 	int línea = 0;
 	try {
 
-		while (objetosCargados.size() > 1) {
+		while (objetosCargados.size() > 2) {
 			delete objetosCargados.back();
 			objetosCargados.pop_back();
 		}
