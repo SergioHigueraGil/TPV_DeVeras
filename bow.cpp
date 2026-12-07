@@ -122,11 +122,16 @@ void Bow::render()const {
 
 float Bow::getY() const { return posAndDim.to_sdl().y; }
 float Bow::getX() const { return posAndDim.to_sdl().x; }
+void Bow::setPosition(const Point2D<>& newPos) { posAndDim.move(newPos); }
 
 int Bow::getFlechas() const { return numflechas; }
 void Bow::gastarFlecha() { numflechas--; }
+void Bow::setFlechas(int nuevasFlechas) { numflechas = nuevasFlechas; armed = true; }
 
 bool Bow::isArmed() const { return armed; }
 bool Bow::isUnArmed() { armed = true; return armed; }
+void Bow::setArmed(bool isArmed) { armed = isArmed; }
+
+
 
 

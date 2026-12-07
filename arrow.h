@@ -20,4 +20,10 @@ public:
 	void Disparar(float arcoX, float arcoY);
 
 	Rectangle getBounds();
+
+	// Devuelve la posición de la flecha
+	float getY() const;
+	float getX() const;
+
+	float getVelX() const;
 };

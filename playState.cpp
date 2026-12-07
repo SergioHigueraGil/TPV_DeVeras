@@ -45,6 +45,16 @@ PlayState::~PlayState() {
 	objetosCargados.clear();
 }
 
+void PlayState::clearLevel() {
+	while (objetosCargados.size() > 2) {
+		delete objetosCargados.back();
+		objetosCargados.pop_back();
+	}
+	numGlobosCargados = 0;
+	numFlechasCargadas = 0;
+	puntuacionActual = 0;
+}
+
 float PlayState::rando_rng(float menor, float mayor) {
 	//Randzomiza el globo
 	std::mt19937_64 gen(rd());
@@ -75,13 +85,7 @@ bool PlayState::loadLevel(const string& n) {
 	int línea = 0;
 	try {
 
-		while (objetosCargados.size() > 2) {
-			delete objetosCargados.back();
-			objetosCargados.pop_back();
-		}
-		numGlobosCargados = 0;
-		numFlechasCargadas = 0;
-		puntuacionActual = 0;
+		clearLevel();
 
 		string etiqueta;
 		int r, g, b;
@@ -131,20 +135,50 @@ void PlayState::loadSaveFile(const string& n) {
 
 	if (!archivo.is_open()) throw std::runtime_error("No se pudo abrir el archivo de nivel: " + n);
 
-	int newFlechas;
-
 	string etiqueta;
 
 	int linea = 0;
 	try {
+
+		clearLevel();
+
 		while (archivo >> etiqueta) {
 			linea++;
-			if (etiqueta == "Puntuacion") archivo >> puntuacionActual;
-			if (etiqueta == "Meta") archivo >> goal;
-			if (etiqueta == "FlechasRestantes") {
-				archivo >> newFlechas;
-				bow->setFlechas(newFlechas);
+			if (etiqueta == "Bow") {
+				float x, y;
+				int flechas;
+				bool armed;
+				archivo >> x >> y >> flechas >> armed;
+				if (bow != nullptr) {
+					bow->setPosition(Point2D<>{x, y});
+					bow->setFlechas(flechas);
+					bow->setArmed(armed);
+				}
 			}
+			else if (etiqueta == "Arrow") {
+				float x, y, velX;
+				archivo >> x >> y >> velX;
+				Vector2D<> vel(velX, 0.f);
+				Rectangle pos(Point2D<>{x, y}, 64.f, 16.f);
+				objetosCargados.push_back(new Arrow(pos, vel, juego->getTexture(Game::TextureName::ARROW), this));
+			}
+			else if (etiqueta == "Balloon") {
+				float x, y, velY;
+				int color;
+				archivo >> x >> y >> velY >> color;
+				Vector2D<> vel(0.f, velY);
+				Rectangle pos(Point2D<>{x, y}, TAM_FRAME_GLOBO_X, TAM_FRAME_GLOBO_Y);
+				objetosCargados.push_back(new Balloon(pos, vel, color, juego->getTexture(Game::TextureName::BALLOON), juego, this));
+			}
+			else if (etiqueta == "Butterfly") {
+				float x, y, velX, velY;
+				archivo >> x >> y >> velX >> velY;
+				Vector2D<> vel(velX, velY);
+				Rectangle pos(Point2D<>{x, y}, TAM_FRAME_MARIPOSA_X, TAM_FRAME_MARIPOSA_Y);
+				objetosCargados.push_back(new Butterfly(pos, vel, 0 /* Color por defecto */, juego->getTexture(Game::TextureName::BUTTERFLY), this));
+			}
+			else if (etiqueta == "Puntuacion") archivo >> puntuacionActual;
+			else if (etiqueta == "Meta") archivo >> goal;
 		}
 	}
 	catch (...) {
@@ -154,9 +188,25 @@ void PlayState::loadSaveFile(const string& n) {
 
 void PlayState::saveGame() {
 	ofstream archivo(string(Game::SAVEFILE_ROOT) + "savefile.txt");
-	archivo << "Puntacion" << puntuacionActual << endl;
-	archivo << "Meta" << goal << endl;
-	archivo << "FlechasRestantes" << bow->getFlechas() << endl;
+
+	for (auto it = objetosCargados.begin(); it != objetosCargados.end(); ++it) {
+
+		// Guardar la información de cada objeto en el archivo
+		if (dynamic_cast<Bow*>(*it)) {
+			archivo << "Bow " << bow->getX() << " " << bow->getY() << " " << bow->getFlechas() << " " << bow->isArmed() << endl;
+		}
+		else if (dynamic_cast<Arrow*>(*it)) {
+			archivo << "Arrow " << dynamic_cast<Arrow*>(*it)->getX() << " " << dynamic_cast<Arrow*>(*it)->getY() << " " << dynamic_cast<Arrow*>(*it)->getVelX() << endl;
+		}
+		else if (dynamic_cast<Balloon*>(*it)) {
+			archivo << "Balloon " << dynamic_cast<Balloon*>(*it)->getX() << " " << dynamic_cast<Balloon*>(*it)->getY() << " " << dynamic_cast<Balloon*>(*it)->getVelY() << " " << dynamic_cast<Balloon*>(*it)->getColor() << endl;
+		}
+		else if (dynamic_cast<Butterfly*>(*it)) {
+			archivo << "Butterfly " << dynamic_cast<Butterfly*>(*it)->getX() << " " << dynamic_cast<Butterfly*>(*it)->getY() << " " << dynamic_cast<Butterfly*>(*it)->getVelX() << " " << dynamic_cast<Butterfly*>(*it)->getVelY() << endl;
+		}
+	}
+	archivo << "Puntuacion " << puntuacionActual << endl;
+	archivo << "Meta " << goal << endl;
 }
 
 void PlayState::render() const {
@@ -231,14 +281,17 @@ void PlayState::handleEvent(const SDL_Event& event) {
 	}
 
 	// Eventos de carga y guardado de partida
-	if (event.key.key == SDLK_O &&
-		(event.key.mod & SDL_KMOD_CTRL)) {
-		loadSaveFile("savefile.txt");
-	}
+	if (event.type == SDL_EVENT_KEY_DOWN) {
 
-	if (event.key.key == SDLK_S &&
-		(event.key.mod & SDL_KMOD_CTRL)) {
-		saveGame();
+		if (event.key.key == SDLK_O &&
+			(event.key.mod & SDL_KMOD_CTRL)) {
+			loadSaveFile("savefile.txt");
+		}
+
+		if (event.key.key == SDLK_S &&
+			(event.key.mod & SDL_KMOD_CTRL)) {
+			saveGame();
+		}
 	}
 }
 

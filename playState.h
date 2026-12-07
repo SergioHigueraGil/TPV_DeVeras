@@ -48,6 +48,8 @@ private:
 	void loadSaveFile(const std::string& archivo);
 	// Guarda en archivo de guardado
 	void saveGame();
+	// Limpia el nivel
+	void clearLevel();
 
 public:
 	PlayState(Game* game);

@@ -92,4 +92,8 @@ void Butterfly::render()const
 	}
 }
 
+float Butterfly::getY() const { return posAndDim.to_sdl().y; }
+float Butterfly::getX() const { return posAndDim.to_sdl().x; }
 
+float Butterfly::getVelX() const { return vel.getX(); }
+float Butterfly::getVelY() const { return vel.getY(); }

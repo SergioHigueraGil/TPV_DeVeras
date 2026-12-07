@@ -28,4 +28,10 @@ public:
 	bool Hit(const Rectangle&) override;
 	void render() const override;
 	bool update(float delta) override;
+
+	// Devuelve la información del globo
+	float getY() const;
+	float getX() const;
+	float getVelY() const;
+	int getColor() const;
 };

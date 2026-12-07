@@ -30,9 +30,13 @@ public:
 	//Recive y gasta las flechas
 	int getFlechas() const;
 	void gastarFlecha();
-	void setFlechas(int nuevasFlechas) { numflechas = nuevasFlechas; armed = true; }
+	void setFlechas(int nuevasFlechas);
 
 	//Identifica si el arco esta armado
 	bool isArmed() const;
 	bool isUnArmed();
+
+	// Metodos setters para la carga de partida
+	void setPosition(const Point2D<>& newPos);
+	void setArmed(bool isArmed);
 };

@@ -104,4 +104,10 @@ void Balloon::render()const
 	}
 }
 
+float Balloon::getY() const { return posAndDim.to_sdl().y; }
+float Balloon::getX() const { return posAndDim.to_sdl().x; }
+float Balloon::getVelY() const { return vel.getY(); }
+int Balloon::getColor() const { return color; }
+
+
 

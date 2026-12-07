@@ -26,5 +26,12 @@ public:
 	bool Hit(const Rectangle&) override;
 	void render() const override;
 	bool update(float delta) override;
+
+	//Devuelve posicion del insecto
+	float getY() const;
+	float getX() const;
+
+	float getVelX() const;
+	float getVelY() const;
 };
 #pragma once
