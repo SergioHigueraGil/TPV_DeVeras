@@ -9,7 +9,7 @@
 class Game;
 class PLayState;
 
-class Bow : public SceneObject{
+class Bow : public SceneObject, public EventHandler{
 private:
 	Game* juego;
 	Vector2D<> vel;
@@ -19,7 +19,7 @@ public:
 	Bow(Rectangle position, Vector2D<> velocity, int arrows, bool isArmed, Texture* bowTexture, Game* game, PlayState* state);
 	~Bow();
 
-	void handleEvent(const SDL_Event& event);
+	void handleEvent(const SDL_Event& event) override;
 	void render() const override;
 	bool update(float delta) override;
 

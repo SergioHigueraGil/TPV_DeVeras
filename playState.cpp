@@ -18,26 +18,11 @@ PlayState::PlayState(Game* game){
 	
 	juego = game;
 
-	//Crea el arco
-	Point2D<> posArco(100.f, 300.f);
-	Rectangle Arco(posArco, 64.f, 64.f);
-	Vector2D<> velArco(0.f, 0.f);
-
-	bow = new Bow(Arco, velArco, flechasIniciales, true, juego->getTexture(Game::TextureName::BOW), juego, this);
-
-	objetosCargados.push_back(bow);
-
-	//Crea la infobar
-	infoBar = new InfoBar(0.f, 0.f, (float)Game::WINDOW_WIDTH, 50.f, juego->getTexture(Game::TextureName::DIGITS), juego, this);
-
-	objetosCargados.push_back(infoBar);
-
 	loadLevel(to_string(nivelActual) + ".txt");
 }
 
 PlayState::~PlayState() {
 	//Eliminamos todo lo que sobre
-	delete infoBar;
 
 	for (auto* object : objetosCargados) {
 		delete object;
@@ -46,10 +31,27 @@ PlayState::~PlayState() {
 }
 
 void PlayState::clearLevel() {
-	while (objetosCargados.size() > 2) {
+
+	// Se limpia la lista de los eventos (menos el bow)
+	while (eventHandlers.size() > 1) {
+		delete eventHandlers.back();
+		eventHandlers.pop_back();
+	}
+	// Se limpia la lista de objetos cargados (menos el bow)
+	while (objetosCargados.size() > 1) {
 		delete objetosCargados.back();
 		objetosCargados.pop_back();
 	}
+
+	// Bow se elimina por separado devido a que es un gameObject y un eventHandler
+	// Esto funciona debido a que bow es siempre el primer objeto cargado
+	if (bow != nullptr) {
+		delete bow;
+		eventHandlers.pop_back();
+		objetosCargados.pop_back();
+	}
+
+	// Se reinician las variables cruciales del juego
 	numGlobosCargados = 0;
 	numFlechasCargadas = 0;
 	puntuacionActual = 0;
@@ -57,7 +59,7 @@ void PlayState::clearLevel() {
 
 float PlayState::rando_rng(float menor, float mayor) {
 	//Randzomiza el globo
-	std::mt19937_64 gen(rd());
+	gen.seed(rd());
 	std::uniform_real_distribution<float> dist(menor, mayor);
 	rando = dist(gen);
 	return rando;
@@ -85,7 +87,22 @@ bool PlayState::loadLevel(const string& n) {
 	int línea = 0;
 	try {
 
-		clearLevel();
+		clearLevel(); // Limpia y elimina todos los objetos cargados
+
+		// Antes de nada, crear el arco y la barra de información
+		//Crea el arco
+		Point2D<> posArco(100.f, 300.f);
+		Rectangle Arco(posArco, 64.f, 64.f);
+		Vector2D<> velArco(0.f, 0.f);
+
+		bow = new Bow(Arco, velArco, flechasIniciales, true, juego->getTexture(Game::TextureName::BOW), juego, this);
+		objetosCargados.push_back(bow);
+		addEventListener(bow);
+
+		//Crea la infobar
+		infoBar = new InfoBar(0.f, 0.f, (float)Game::WINDOW_WIDTH, 50.f, juego->getTexture(Game::TextureName::DIGITS), juego, this);
+
+		objetosCargados.push_back(infoBar);
 
 		string etiqueta;
 		int r, g, b;
@@ -140,7 +157,23 @@ void PlayState::loadSaveFile(const string& n) {
 	int linea = 0;
 	try {
 
-		clearLevel();
+		clearLevel(); // Limpia y elimina todos los objetos cargados
+
+		// Antes de nada, crear el arco y la barra de información
+		//Crea el arco
+		Point2D<> posArco(100.f, 300.f);
+		Rectangle Arco(posArco, 64.f, 64.f);
+		Vector2D<> velArco(0.f, 0.f);
+
+		bow = new Bow(Arco, velArco, flechasIniciales, true, juego->getTexture(Game::TextureName::BOW), juego, this);
+
+		objetosCargados.push_back(bow);
+
+		//Crea la infobar
+		infoBar = new InfoBar(0.f, 0.f, (float)Game::WINDOW_WIDTH, 50.f, juego->getTexture(Game::TextureName::DIGITS), juego, this);
+
+		objetosCargados.push_back(infoBar);
+
 
 		while (archivo >> etiqueta) {
 			linea++;
@@ -177,8 +210,19 @@ void PlayState::loadSaveFile(const string& n) {
 				Rectangle pos(Point2D<>{x, y}, TAM_FRAME_MARIPOSA_X, TAM_FRAME_MARIPOSA_Y);
 				objetosCargados.push_back(new Butterfly(pos, vel, 0 /* Color por defecto */, juego->getTexture(Game::TextureName::BUTTERFLY), this));
 			}
+			else if (etiqueta == "Reward") {
+				float x, y;
+				int type;
+				archivo >> x >> y >> type;
+				Rectangle pos(Point2D<>{x, y}, 32.f, 32.f); // Tamaño de la recompensa
+				objetosCargados.push_back(new Reward(pos, static_cast<Reward::Type>(type), juego->getTexture(Game::TextureName::REWARDS), this));
+			}
 			else if (etiqueta == "Puntuacion") archivo >> puntuacionActual;
 			else if (etiqueta == "Meta") archivo >> goal;
+			else if (etiqueta == "BGColor") {
+				archivo >> colorFondoJuego.r >> colorFondoJuego.g >> colorFondoJuego.b;
+				colorFondoJuego.a = 255;
+			}
 		}
 	}
 	catch (...) {
@@ -204,9 +248,14 @@ void PlayState::saveGame() {
 		else if (dynamic_cast<Butterfly*>(*it)) {
 			archivo << "Butterfly " << dynamic_cast<Butterfly*>(*it)->getX() << " " << dynamic_cast<Butterfly*>(*it)->getY() << " " << dynamic_cast<Butterfly*>(*it)->getVelX() << " " << dynamic_cast<Butterfly*>(*it)->getVelY() << endl;
 		}
+		else if (dynamic_cast<Reward*>(*it)) {
+			archivo << "Reward " << dynamic_cast<Reward*>(*it)->getX() << " " << dynamic_cast<Reward*>(*it)->getY() << " " << dynamic_cast<Reward*>(*it)->getType() << endl;
+		}
 	}
 	archivo << "Puntuacion " << puntuacionActual << endl;
 	archivo << "Meta " << goal << endl;
+
+	archivo << "BGColor " << colorFondoJuego.r << " " << colorFondoJuego.g << " " << colorFondoJuego.b << endl;
 }
 
 void PlayState::render() const {

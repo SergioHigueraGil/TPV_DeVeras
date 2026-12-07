@@ -17,8 +17,8 @@ public:
 	virtual bool update(float delta);
 	virtual void render() const;
 	virtual void handleEvent(const SDL_Event&);
-	//virtual void eventListener(const SDL_Event&);
+	// virtual void eventListener(const SDL_Event&);
 	virtual void addEventListener(EventHandler* handler);
-	//virtual void addObject();
+	virtual void addObject(GameObject*);
 	Game* getGame() const;
 };

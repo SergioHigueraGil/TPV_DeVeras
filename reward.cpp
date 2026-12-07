@@ -70,3 +70,7 @@ void Reward::render() const
         (*textura).renderFrame(pos, row, frame);
     }
 }
+
+float Reward::getY() const { return posAndDim.to_sdl().y; }
+float Reward::getX() const { return posAndDim.to_sdl().x; }
+Reward::Type Reward::getType() const { return type; }

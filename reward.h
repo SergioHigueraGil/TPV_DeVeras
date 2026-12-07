@@ -30,5 +30,10 @@ public:
     bool update(float delta) override;
     void render() const override;
     bool Hit(const Rectangle& collision) override;
+
+    float getX() const;
+    float getY() const;
+
+    Type getType() const;
 };
 

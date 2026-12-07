@@ -40,6 +40,7 @@ private:
 
 	// Elementos aleatorios
 	std::random_device rd;
+	std::mt19937_64 gen;
 	float rando;
 
 	//Carga el archivo
