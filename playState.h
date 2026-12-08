@@ -22,8 +22,8 @@ private:
 	int numMariposasIniciales = 0;
 
 	// Elemenetos de juego (se eliminarán en el futuro)
-	Bow* bow;
-	InfoBar* infoBar;
+	Bow* bow = nullptr;
+	InfoBar* infoBar = nullptr;
 
 	//Datos que extraer de mi archivo
 	int nivelActual = 1;
