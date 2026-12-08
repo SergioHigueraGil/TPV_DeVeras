@@ -14,6 +14,8 @@ static constexpr int NUM_GLOBOS_A_GENERAR = 10;
 // Numero de colores de los globos
 static constexpr int NUM_COLORES_GLOBOS = 7;
 
+
+
 class Balloon : public MobileObject{
 private:
 	//Atributos de balloon
@@ -22,6 +24,7 @@ private:
 	bool wasHit;
 	int frame;
 	float frameTime;
+	int globosPreviosCombo = 0;
 public:
 	Balloon(Rectangle position, Vector2D<> velocity, int ballonColor, Texture* ballonTexture, Game* game, PlayState* state);
 	~Balloon();
@@ -34,4 +37,6 @@ public:
 	float getX() const;
 	float getVelY() const;
 	int getColor() const;
+
+	void setCombo(int combo) { globosPreviosCombo = combo; }
 };

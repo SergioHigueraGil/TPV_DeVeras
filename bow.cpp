@@ -122,7 +122,7 @@ void Bow::render()const {
 
 float Bow::getY() const { return posAndDim.to_sdl().y; }
 float Bow::getX() const { return posAndDim.to_sdl().x; }
-void Bow::setPosition(const Point2D<>& newPos) { posAndDim.move(newPos); }
+void Bow::setPosition(const Point2D<>& newPos) { posAndDim = Rectangle(newPos, posAndDim.getWidth(), posAndDim.getHeight()); }
 
 int Bow::getFlechas() const { return numflechas; }
 void Bow::gastarFlecha() { numflechas--; }

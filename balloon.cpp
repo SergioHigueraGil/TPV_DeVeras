@@ -15,9 +15,7 @@ namespace {
 	constexpr float REWARD_DROP_CHANCE = 0.3f;
 	constexpr float REWARD_TYPE_CHANCE = 1.0f/3.0f;
 	constexpr float REWARD_WIDTH = 48.0f;
-	constexpr float REWARD_HEIGHT = 24.0f;
-	constexpr float REWARD_SPAWN_OFFSET_Y = 30.0f;
-}
+	constexpr float REWARD_HEIGHT = 24.0f;}
 
 Balloon::Balloon(Rectangle position, Vector2D<> velocity, int balloonColor, Texture* balloonTexture, Game* game, PlayState* state)
 {
@@ -63,8 +61,7 @@ bool Balloon::Hit(const Rectangle& collision)
 		}
 
 		// Creamos la recompensa en la posición actual del globo
-		Point2D<> spawnPos = posAndDim.getTopLeftCorner() + Vector2D<>(0.0f, REWARD_SPAWN_OFFSET_Y);
-		Rectangle rewardPos(spawnPos, REWARD_WIDTH, REWARD_HEIGHT);
+		Rectangle rewardPos(posAndDim.getTopLeftCorner(), REWARD_WIDTH, REWARD_HEIGHT);
 		getState()->pushObject(new Reward(rewardPos, tipo, juego->getTexture(Game::TextureName::REWARDS), getState()));
 	}
 
@@ -79,6 +76,7 @@ bool Balloon::update(float delta)
 		frameTime = SDL_GetTicks() + EXPLOSION_FRAME_DELAY;
 		++frame;
 		if (frame >= BALLOON_FRAME_COUNT) {
+			getState()->sumarPuntosGlobo(globosPreviosCombo);
 			getState()->restarGlobosCargados();
 			return false;
 		}

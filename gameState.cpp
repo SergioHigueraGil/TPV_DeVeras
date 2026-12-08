@@ -39,3 +39,11 @@ void GameState::addObject(GameObject* object) {
 Game* GameState::getGame() const {
 	return juego;
 }
+
+GameState::~GameState() {
+	for (GameObject* obj : objetosCargados) {
+		delete obj;
+	}
+	objetosCargados.clear();
+	eventHandlers.clear();
+}

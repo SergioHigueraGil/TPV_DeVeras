@@ -8,6 +8,7 @@
 #include "infobar.h"
 #include "sdlError.h"
 #include "playState.h"
+#include "mainMenuState.h"
 
 
 using namespace std;
@@ -25,7 +26,10 @@ struct TextureSpec
 constexpr array<TextureSpec, Game::NUM_TEXTURES> textureList{
 	TextureSpec {"background1.png", 1, 1}, {"bow.png", 1, 2},
 	{"arrow.png"}, {"balloons.png", 7, 6}, {"digits.png", 1, 10}, {"butterfly.png", 4, 10},
-	{ "rewards.png", 10, 8 }
+	{ "rewards.png", 10, 8 },{ "menuBackground.png", 1, 1 },
+	{ "texts/cargarPartida.png", 1, 1 }, { "texts/continuar.png", 1, 1 }, { "texts/guardarPartida.png", 1, 1 },
+	{ "texts/nuevaPartida.png", 1, 1 }, { "texts/salir.png", 1, 1 }, { "texts/volverAlMenu.png", 1, 1 },
+	{ "texts/nivel.png", 1, 1 }, { "texts/puntuacion.png", 1, 1 }
 };
 
 Game* Game::getGame() {
@@ -94,13 +98,13 @@ Game::~Game()
 void
 Game::run()
 {
-	pushState(new PlayState(this));
+	pushState(new MainMenuState(this));
 
 	exit = false;
 
 	endGame = false;
 
-	while (!endGame && !empty()) {
+	while (!exit && !endGame && !empty()) {
 
 		// 1. Recoger eventos de SDL.
 		SDL_Event event;
@@ -117,7 +121,14 @@ Game::run()
 
 		SDL_Delay(16);
 		update(0.016f);
+		
+		SDL_RenderClear(renderer);
 		render();
+		SDL_RenderPresent(renderer);
+	}
+
+	while (!empty()) {
+		popState();
 	}
 }
 

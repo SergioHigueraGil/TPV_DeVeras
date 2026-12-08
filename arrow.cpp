@@ -36,8 +36,7 @@ bool Arrow::update(float dt) {
 
 	// La flecha sigue avanzando aunque alcance uno o varios globos.
 	if (getState() != nullptr) {
-		if(getState()->checkCollision(punta)) {
-			getState()->sumarPuntosGlobo(globosExplotados);
+		if(getState()->checkCollision(punta, globosExplotados)) {
 			globosExplotados++;
 		}
 	}

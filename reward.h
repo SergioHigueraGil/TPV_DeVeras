@@ -17,10 +17,12 @@ private:
     static constexpr float ANIM_FRAME_DELAY = 0.1f; 
     static constexpr int REWARD_FRAME_COUNT = 8;    
     static constexpr int EXTRA_ARROWS_AMOUNT = 3; 
+    static constexpr float IMMUNE_DURATION = 0.4f;
 
     Type type;
     int frame;
     float frameTime;
+    float immuneTimer;
     bool alive = true;
 
 public:

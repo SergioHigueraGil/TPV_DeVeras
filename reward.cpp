@@ -11,13 +11,14 @@ Reward::Reward(Rectangle position, Type rewardType, Texture* rewardTexture, Game
     type = rewardType;
     frame = 0;
     frameTime = 0.0f;
+    immuneTimer = IMMUNE_DURATION;
     alive = true;
 }
 
 
 bool Reward::Hit(const Rectangle& collision)
 {
-    if (!alive || !posAndDim.hasIntersection(collision)) {
+    if (!alive || immuneTimer > 0.0f || !posAndDim.hasIntersection(collision)) {
         return false;
     }
 
@@ -40,6 +41,10 @@ bool Reward::update(float delta)
 {
     if (!alive) {
         return false;
+    }
+
+    if (immuneTimer > 0.0f) {
+        immuneTimer -= delta;
     }
 
     // Descenso vertical

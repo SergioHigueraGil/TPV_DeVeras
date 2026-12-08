@@ -21,4 +21,5 @@ public:
 	virtual void addEventListener(EventHandler* handler);
 	virtual void addObject(GameObject*);
 	Game* getGame() const;
+	virtual ~GameState();
 };

@@ -45,16 +45,13 @@ private:
 
 	//Carga el archivo
 	bool loadLevel(const std::string& archivo);
-	// Carga archivo de guardado
-	void loadSaveFile(const std::string& archivo);
-	// Guarda en archivo de guardado
-	void saveGame();
+	
 	// Limpia el nivel
 	void clearLevel();
 
 public:
 	PlayState(Game* game);
-	~PlayState();
+	virtual ~PlayState() = default;
 
 	bool update(float delta) override;
 	void render() const override; // Ver con el profe
@@ -66,7 +63,7 @@ public:
 	int getFlechas() const;
 
 	// Comprueba si hay algún objeto colocado en ese rectángulo
-	bool checkCollision(const Rectangle& rect);
+	bool checkCollision(const Rectangle& rect, int globosExplotados = 0);
 
 	// Sumador de puntos por globo
 	void sumarPuntosGlobo(int globosPrevios = 0);;
@@ -93,4 +90,8 @@ public:
 
 	void slowDown();
 
+	// Carga archivo de guardado
+	void loadSaveFile(const std::string& archivo);
+	// Guarda en archivo de guardado
+	void saveGame(const std::string& path);
 };

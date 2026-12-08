@@ -11,6 +11,8 @@
 #include "butterfly.h"
 #include "game.h"
 #include "eventHandler.h"
+#include "pauseState.h"
+#include "endState.h"
 
 class SceneObject;
 
@@ -19,15 +21,6 @@ PlayState::PlayState(Game* game){
 	juego = game;
 
 	loadLevel(to_string(nivelActual) + ".txt");
-}
-
-PlayState::~PlayState() {
-	//Eliminamos todo lo que sobre
-
-	for (auto* object : objetosCargados) {
-		delete object;
-	}
-	objetosCargados.clear();
 }
 
 void PlayState::clearLevel() {
@@ -82,7 +75,7 @@ int PlayState::getFlechas() const {
 //Metodo par cargar atributos del archivo
 bool PlayState::loadLevel(const string& n) {
 	ifstream archivo(string(Game::LEVEL_ROOT) + n);
-	if (!archivo.is_open()) throw new FileNotFound(n);
+	if (!archivo.is_open()) throw FileNotFound(n);
 
 	int línea = 0;
 	try {
@@ -140,7 +133,7 @@ bool PlayState::loadLevel(const string& n) {
 		}
 	}
 	catch (...) {
-		throw new FileFormatError(n, línea);
+		throw FileFormatError(n, línea);
 	}
 
 
@@ -148,7 +141,7 @@ bool PlayState::loadLevel(const string& n) {
 }
 
 void PlayState::loadSaveFile(const string& n) {
-	ifstream archivo(string(Game::SAVEFILE_ROOT) + n);
+	ifstream archivo(n);
 
 	if (!archivo.is_open()) throw std::runtime_error("No se pudo abrir el archivo de nivel: " + n);
 
@@ -230,8 +223,14 @@ void PlayState::loadSaveFile(const string& n) {
 	}
 }
 
-void PlayState::saveGame() {
-	ofstream archivo(string(Game::SAVEFILE_ROOT) + "savefile.txt");
+void PlayState::saveGame(const std::string& n) {
+
+	std::string path = n;
+	if (path.size() < 4 || path.substr(path.size() - 4) != ".txt") {
+		path += ".txt";
+	}
+
+	std::ofstream archivo(path);
 
 	for (auto it = objetosCargados.begin(); it != objetosCargados.end(); ++it) {
 
@@ -268,7 +267,6 @@ void PlayState::render() const {
 	// Renderiza todos los objetos cargados
 	GameState::render();
 
-	SDL_RenderPresent(juego->getRenderer());
 
 }
 
@@ -309,13 +307,18 @@ bool PlayState::update(float delta) {
 	if (goal > 0 && puntuacionActual >= goal || pendingLevelUp) {
 		pendingLevelUp = false;
 		nivelActual++;
-		if (!loadLevel(to_string(nivelActual) + ".txt")) {
-			
+		try {
+			loadLevel(to_string(nivelActual) + ".txt");
+		}
+		catch (const FileNotFound& e) {
+			juego->replaceState(new EndState(juego, nivelActual - 1, puntuacionActual));
+			return true;
 		}
 	}
 	// El arco no tiene flechas y no quedan flechas en el aire
 	else if (bow->getFlechas() == 0 && numFlechasCargadas <= 0) {
-		
+		juego->replaceState(new EndState(juego, nivelActual, puntuacionActual));
+		return true;
 	}
 	
 	if (exit) return false;
@@ -329,6 +332,10 @@ void PlayState::handleEvent(const SDL_Event& event) {
 		bow->handleEvent(event);
 	}
 
+	if (event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_ESCAPE) {
+		juego->pushState(new PauseState(juego, this));
+	}
+
 	// Eventos de carga y guardado de partida
 	if (event.type == SDL_EVENT_KEY_DOWN) {
 
@@ -339,7 +346,7 @@ void PlayState::handleEvent(const SDL_Event& event) {
 
 		if (event.key.key == SDLK_S &&
 			(event.key.mod & SDL_KMOD_CTRL)) {
-			saveGame();
+			saveGame("savefile.txt");
 		}
 	}
 }
@@ -348,12 +355,13 @@ void PlayState::pushArrow(Arrow* flecha) {
 	objetosCargados.push_back(flecha);
 }
 
-bool PlayState::checkCollision(const Rectangle& rect)
+bool PlayState::checkCollision(const Rectangle& rect, int globosExplotados)
 {
 	//Comprueba la colisión
 	for (GameObject* object : objetosCargados) {
 		Balloon* globo = dynamic_cast<Balloon*>(object);
 		if (globo != nullptr && globo->Hit(rect)) {
+			globo->setCombo(globosExplotados);
 			return true;
 		}
 
