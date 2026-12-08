@@ -46,9 +46,9 @@ void PlayState::clearLevel() {
 	// Bow se elimina por separado devido a que es un gameObject y un eventHandler
 	// Esto funciona debido a que bow es siempre el primer objeto cargado
 	if (bow != nullptr) {
-		delete bow;
 		eventHandlers.pop_back();
 		objetosCargados.pop_back();
+		delete bow;
 	}
 
 	// Se reinician las variables cruciales del juego
