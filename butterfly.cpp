@@ -97,3 +97,7 @@ float Butterfly::getX() const { return posAndDim.to_sdl().x; }
 
 float Butterfly::getVelX() const { return vel.getX(); }
 float Butterfly::getVelY() const { return vel.getY(); }
+
+void Butterfly::save(std::ostream& out) const {
+	out << "Butterfly " << getX() << " " << getY() << " " << getVelX() << " " << getVelY() << '\n';
+}

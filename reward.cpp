@@ -79,3 +79,7 @@ void Reward::render() const
 float Reward::getY() const { return posAndDim.to_sdl().y; }
 float Reward::getX() const { return posAndDim.to_sdl().x; }
 Reward::Type Reward::getType() const { return type; }
+
+void Reward::save(std::ostream& out) const {
+    out << "Reward " << getX() << " " << getY() << " " << getType() << '\n';
+}

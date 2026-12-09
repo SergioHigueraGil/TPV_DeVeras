@@ -9,3 +9,7 @@ bool SceneObject::Hit(const Rectangle& collision) {
 PlayState* SceneObject::getState() const {
 	return static_cast<PlayState*>(estado);
 }
+
+void SceneObject::save(std::ostream& out) const {
+	// Se mantiene vacía para que sus hijos la hereden y guarde cada uno lo que necesite
+}

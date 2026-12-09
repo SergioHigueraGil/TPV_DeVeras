@@ -19,6 +19,9 @@ public:
 
 	void Disparar(float arcoX, float arcoY);
 
+	// Método de guardado del objeto
+	void save(std::ostream& out) const override;
+
 	Rectangle getBounds();
 
 	// Devuelve la posición de la flecha

@@ -68,3 +68,7 @@ Rectangle Arrow::getBounds() {
 float Arrow::getY() const { return posAndDim.to_sdl().y; }
 float Arrow::getX() const { return posAndDim.to_sdl().x; }
 float Arrow::getVelX() const { return vel.getX(); }
+
+void Arrow::save(std::ostream& out) const {
+	out << "Arrow " << getX() << " " << getY() << " " << getVelX() << '\n';
+}

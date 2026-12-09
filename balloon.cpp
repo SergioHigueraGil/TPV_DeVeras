@@ -107,5 +107,9 @@ float Balloon::getX() const { return posAndDim.to_sdl().x; }
 float Balloon::getVelY() const { return vel.getY(); }
 int Balloon::getColor() const { return color; }
 
+void Balloon::save(std::ostream& out) const {
+	out << "Balloon " << getX() << " " << getY() << " " << getVelY() << " " << getColor() << '\n';
+}
+
 
 

@@ -132,6 +132,10 @@ bool Bow::isArmed() const { return armed; }
 bool Bow::isUnArmed() { armed = true; return armed; }
 void Bow::setArmed(bool isArmed) { armed = isArmed; }
 
+void Bow::save(std::ostream& out) const {
+    out << "Bow " << getX() << " " << getY() << " " << getFlechas() << " " << isArmed() << '\n';
+}
+
 
 
 

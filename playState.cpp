@@ -232,25 +232,12 @@ void PlayState::saveGame(const std::string& n) {
 
 	std::ofstream archivo(path);
 
-	for (auto it = objetosCargados.begin(); it != objetosCargados.end(); ++it) {
-
-		// Guardar la información de cada objeto en el archivo
-		if (dynamic_cast<Bow*>(*it)) {
-			archivo << "Bow " << bow->getX() << " " << bow->getY() << " " << bow->getFlechas() << " " << bow->isArmed() << endl;
-		}
-		else if (dynamic_cast<Arrow*>(*it)) {
-			archivo << "Arrow " << dynamic_cast<Arrow*>(*it)->getX() << " " << dynamic_cast<Arrow*>(*it)->getY() << " " << dynamic_cast<Arrow*>(*it)->getVelX() << endl;
-		}
-		else if (dynamic_cast<Balloon*>(*it)) {
-			archivo << "Balloon " << dynamic_cast<Balloon*>(*it)->getX() << " " << dynamic_cast<Balloon*>(*it)->getY() << " " << dynamic_cast<Balloon*>(*it)->getVelY() << " " << dynamic_cast<Balloon*>(*it)->getColor() << endl;
-		}
-		else if (dynamic_cast<Butterfly*>(*it)) {
-			archivo << "Butterfly " << dynamic_cast<Butterfly*>(*it)->getX() << " " << dynamic_cast<Butterfly*>(*it)->getY() << " " << dynamic_cast<Butterfly*>(*it)->getVelX() << " " << dynamic_cast<Butterfly*>(*it)->getVelY() << endl;
-		}
-		else if (dynamic_cast<Reward*>(*it)) {
-			archivo << "Reward " << dynamic_cast<Reward*>(*it)->getX() << " " << dynamic_cast<Reward*>(*it)->getY() << " " << dynamic_cast<Reward*>(*it)->getType() << endl;
+	for (SceneObject* obj : objetosCargados) {
+		if (obj != nullptr) {
+			archivo << *obj;
 		}
 	}
+
 	archivo << "Puntuacion " << puntuacionActual << endl;
 	archivo << "Meta " << goal << endl;
 
