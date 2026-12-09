@@ -69,7 +69,7 @@ void Bow::handleEvent(const SDL_Event& event)
 
             flecha->Disparar(posAndDim.to_sdl().x, posAndDim.to_sdl().y);
 
-            getState()->pushArrow(flecha);
+            getState()->addObject(flecha);
 
             getState()->sumarFlechasCargadas();
 

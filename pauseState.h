@@ -19,10 +19,10 @@ public:
 	virtual ~PauseState() = default;
 
 	bool update(float delta) override;
-	void render() const override; // Ver con el profe
-	void handleEvent(const SDL_Event& event) override; // Esto tambn
+	void render() const override;
+	void handleEvent(const SDL_Event& event) override;
 
 	//void eventListener(const SDL_Event&) override;
-	//void addObject() override;
+	//void addObject(GameObject*) override;
 
 };

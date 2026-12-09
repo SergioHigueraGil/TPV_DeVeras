@@ -36,8 +36,11 @@ void PlayState::clearLevel() {
 		objetosCargados.pop_back();
 	}
 
-	// Bow se elimina por separado devido a que es un gameObject y un eventHandler
-	// Esto funciona debido a que bow es siempre el primer objeto cargado
+	// Como todos los objetos de objetoscargados también están en objetosCargadosJuego, solo basta con limpiar la lista en sí
+	objetosCargadosJuego.clear();
+
+	// Bow se elimina por separado debido a que es un gameObject y un eventHandler, así se evita tratar de eliminarlo 2 veces
+	// Esto funciona debido a que bow es siempre el primer objeto cargado de la lista
 	if (bow != nullptr) {
 		eventHandlers.pop_back();
 		objetosCargados.pop_back();
@@ -64,6 +67,9 @@ void PlayState::restarFlechasCargadas() { numFlechasCargadas--; }
 void PlayState::restarGlobosCargados() { numGlobosCargados--; }
 void PlayState::restarPuntosMariposa(int puntos) { { puntuacionActual -= puntos; } if (puntuacionActual < 0) { puntuacionActual = 0; } }
 int PlayState::getPuntuacion() const { return puntuacionActual; }
+void PlayState::removeObject(std::list<SceneObject*>::iterator it) {
+	objetosCargadosJuego.erase(it);
+}
 
 int PlayState::getFlechas() const {
 	if (bow != nullptr) {
@@ -89,13 +95,12 @@ bool PlayState::loadLevel(const string& n) {
 		Vector2D<> velArco(0.f, 0.f);
 
 		bow = new Bow(Arco, velArco, flechasIniciales, true, juego->getTexture(Game::TextureName::BOW), juego, this);
-		objetosCargados.push_back(bow);
+		addObject(bow);
 		addEventListener(bow);
 
 		//Crea la infobar
 		infoBar = new InfoBar(0.f, 0.f, (float)Game::WINDOW_WIDTH, 50.f, juego->getTexture(Game::TextureName::DIGITS), juego, this);
-
-		objetosCargados.push_back(infoBar);
+		addObject(infoBar);
 
 		string etiqueta;
 		int r, g, b;
@@ -124,8 +129,8 @@ bool PlayState::loadLevel(const string& n) {
 				TAM_FRAME_MARIPOSA_X, TAM_FRAME_MARIPOSA_Y);
 			Vector2D<> vel(rando_rng(-2.f, 2.f), rando_rng(-2.f, 2.f));
 			int color = static_cast<int>(rando_rng(0, 3));
-
-			objetosCargados.push_back(new Butterfly(rect, vel, color, juego->getTexture(Game::TextureName::BUTTERFLY), this));
+			Butterfly* mariposa = new Butterfly(rect, vel, color, juego->getTexture(Game::TextureName::BUTTERFLY), this);
+			addObject(mariposa);
 		}
 
 		if (bow != nullptr) {
@@ -160,12 +165,13 @@ void PlayState::loadSaveFile(const string& n) {
 
 		bow = new Bow(Arco, velArco, flechasIniciales, true, juego->getTexture(Game::TextureName::BOW), juego, this);
 
-		objetosCargados.push_back(bow);
+		addObject(bow);
+		addEventListener(bow);
+
 
 		//Crea la infobar
 		infoBar = new InfoBar(0.f, 0.f, (float)Game::WINDOW_WIDTH, 50.f, juego->getTexture(Game::TextureName::DIGITS), juego, this);
-
-		objetosCargados.push_back(infoBar);
+		addObject(infoBar);
 
 
 		while (archivo >> etiqueta) {
@@ -186,7 +192,8 @@ void PlayState::loadSaveFile(const string& n) {
 				archivo >> x >> y >> velX;
 				Vector2D<> vel(velX, 0.f);
 				Rectangle pos(Point2D<>{x, y}, 64.f, 16.f);
-				objetosCargados.push_back(new Arrow(pos, vel, juego->getTexture(Game::TextureName::ARROW), this));
+				Arrow* flecha = new Arrow(pos, vel, juego->getTexture(Game::TextureName::ARROW), this);
+				addObject(flecha);
 			}
 			else if (etiqueta == "Balloon") {
 				float x, y, velY;
@@ -194,21 +201,24 @@ void PlayState::loadSaveFile(const string& n) {
 				archivo >> x >> y >> velY >> color;
 				Vector2D<> vel(0.f, velY);
 				Rectangle pos(Point2D<>{x, y}, TAM_FRAME_GLOBO_X, TAM_FRAME_GLOBO_Y);
-				objetosCargados.push_back(new Balloon(pos, vel, color, juego->getTexture(Game::TextureName::BALLOON), juego, this));
+				Balloon* globo = new Balloon(pos, vel, color, juego->getTexture(Game::TextureName::BALLOON), juego, this);
+				addObject(globo);
 			}
 			else if (etiqueta == "Butterfly") {
 				float x, y, velX, velY;
 				archivo >> x >> y >> velX >> velY;
 				Vector2D<> vel(velX, velY);
 				Rectangle pos(Point2D<>{x, y}, TAM_FRAME_MARIPOSA_X, TAM_FRAME_MARIPOSA_Y);
-				objetosCargados.push_back(new Butterfly(pos, vel, 0 /* Color por defecto */, juego->getTexture(Game::TextureName::BUTTERFLY), this));
+				Butterfly* mariposa = new Butterfly(pos, vel, 0, juego->getTexture(Game::TextureName::BUTTERFLY), this);
+				addObject(mariposa);
 			}
 			else if (etiqueta == "Reward") {
 				float x, y;
 				int type;
 				archivo >> x >> y >> type;
 				Rectangle pos(Point2D<>{x, y}, 32.f, 32.f); // Tamaño de la recompensa
-				objetosCargados.push_back(new Reward(pos, static_cast<Reward::Type>(type), juego->getTexture(Game::TextureName::REWARDS), this));
+				Reward* rec = new Reward(pos, static_cast<Reward::Type>(type), juego->getTexture(Game::TextureName::REWARDS), this);
+				addObject(rec);
 			}
 			else if (etiqueta == "Puntuacion") archivo >> puntuacionActual;
 			else if (etiqueta == "Meta") archivo >> goal;
@@ -232,9 +242,9 @@ void PlayState::saveGame(const std::string& n) {
 
 	std::ofstream archivo(path);
 
-	for (SceneObject* obj : objetosCargados) {
+	for (SceneObject* obj : objetosCargadosJuego) {
 		if (obj != nullptr) {
-			archivo << *obj;
+			obj->save(archivo);
 		}
 	}
 
@@ -280,7 +290,7 @@ bool PlayState::update(float delta) {
 		SceneObject* globo = new Balloon(Globo, velGlobo, rando, juego->getTexture(Game::TextureName::BALLOON), juego, this);
 
 		// Inserción del globo en la lista deobjetos cargados de game
-		objetosCargados.push_back(globo);
+		addObject(globo);
 		numGlobosCargados++;
 
 
@@ -338,10 +348,6 @@ void PlayState::handleEvent(const SDL_Event& event) {
 	}
 }
 
-void PlayState::pushArrow(Arrow* flecha) {
-	objetosCargados.push_back(flecha);
-}
-
 bool PlayState::checkCollision(const Rectangle& rect, int globosExplotados)
 {
 	//Comprueba la colisión
@@ -383,6 +389,10 @@ void PlayState::addExtraArrows(int amount) {
 	}
 }
 
-void PlayState::pushObject(SceneObject* obj) {
+void PlayState::addObject(SceneObject* obj) {
 	objetosCargados.push_back(obj);
+	objetosCargadosJuego.push_back(obj);
+	
+	auto iter = std::prev(objetosCargadosJuego.end());
+	obj->setListIterator(iter);
 }

@@ -11,6 +11,8 @@ class SceneObject;
 // TOADD: lista de objetos de escena y colision
 class PlayState : public GameState {
 private:
+	// Segunda lista de objetos redundante a la de gameState.
+	list<SceneObject*> objetosCargadosJuego;
 
 	//Puntuación
 	int puntuacionActual = 0;
@@ -82,11 +84,11 @@ public:
 	//Generador de numeros aleatorios
 	float rando_rng(float menor, float mayor);
 
-	void pushArrow(Arrow*);
-
 	void levelUp();
 	void addExtraArrows(int amount);
-	void pushObject(SceneObject* obj);
+
+
+	void addObject(SceneObject* obj);
 
 	void slowDown();
 
@@ -94,4 +96,6 @@ public:
 	void loadSaveFile(const std::string& archivo);
 	// Guarda en archivo de guardado
 	void saveGame(const std::string& path);
+
+	void removeObject(std::list<SceneObject*>::iterator it);
 };

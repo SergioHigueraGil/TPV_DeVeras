@@ -17,11 +17,6 @@ private:
 	float frameTime;
 	float animTimer;    // Temporizador en segundos para animación
 	float dirTimer;     // Temporizador en segundos para dirección
-<<<<<<< Updated upstream
-
-	
-=======
->>>>>>> Stashed changes
 
 public:
 	Butterfly(Rectangle position, Vector2D<> velocity, int butterflyColor, Texture* butterflyTexture, GameState* state);
