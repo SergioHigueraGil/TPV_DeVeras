@@ -33,9 +33,6 @@ public:
     void render() const override;
     bool Hit(const Rectangle& collision) override;
 
-    // Método de guardado del objeto
-    void save(std::ostream& out) const override;
-
     float getX() const;
     float getY() const;
 

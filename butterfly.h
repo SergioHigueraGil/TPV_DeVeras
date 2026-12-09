@@ -17,11 +17,8 @@ private:
 	float frameTime;
 	float animTimer;    // Temporizador en segundos para animación
 	float dirTimer;     // Temporizador en segundos para dirección
-<<<<<<< Updated upstream
 
 	
-=======
->>>>>>> Stashed changes
 
 public:
 	Butterfly(Rectangle position, Vector2D<> velocity, int butterflyColor, Texture* butterflyTexture, GameState* state);
@@ -29,9 +26,6 @@ public:
 	bool Hit(const Rectangle&) override;
 	void render() const override;
 	bool update(float delta) override;
-
-	// Método de guardado del objeto
-	void save(std::ostream& out) const override;
 
 	//Devuelve posicion del insecto
 	float getY() const;

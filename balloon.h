@@ -32,9 +32,6 @@ public:
 	void render() const override;
 	bool update(float delta) override;
 
-	// Método de guardado del objeto
-	void save(std::ostream& out) const override;
-
 	// Devuelve la información del globo
 	float getY() const;
 	float getX() const;
