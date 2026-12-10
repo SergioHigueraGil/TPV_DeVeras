@@ -231,7 +231,7 @@ void PlayState::saveGame(const std::string& n) {
 	}
 
 	std::ofstream archivo(path);
-	qweqw
+
 	for (auto it = objetosCargados.begin(); it != objetosCargados.end(); ++it) {
 
 		// Guardar la información de cada objeto en el archivo
